@@ -817,10 +817,10 @@ specifiers = ["1.3.1"]
 allow_builds = '["agent-desktop"]'
 
 [[tools."npm:ctx7"]]
-version = "0.13.0"
-aube = { path = "locks/npm-ctx7/0.13.0", digest = "sha256:4e22f463ac7424ba50e673fbb46e70051985215f2a71564e236e4b2650fa8f0a" }
+version = "0.13.1"
+aube = { path = "locks/npm-ctx7/0.13.1", digest = "sha256:9ff7fcacee050b5b22c0ee78fc23d3fb88c41d4b966581424edc0f2d258dd435" }
 backend = "npm:ctx7"
-specifiers = ["0.13.0"]
+specifiers = ["0.13.1"]
 
 [[tools."npm:openclaw"]]
 version = "2026.11.10"
@@ -835,10 +835,10 @@ backend = "npm:secretlint"
 specifiers = ["13.0.7"]
 
 [[tools."npm:t3"]]
-version = "0.1.12"
-aube = { path = "locks/npm-t3/0.1.12", digest = "sha256:2b0ca3705daa352cc86e978be63fa501cf54c5d6c761592665ccc287bdec4322" }
+version = "0.1.13"
+aube = { path = "locks/npm-t3/0.1.13", digest = "sha256:591c0b74eccccb13390daed1f4868e781f9cb946d8f218a28d9fdb31a3ef0378" }
 backend = "npm:t3"
-specifiers = ["0.1.12"]
+specifiers = ["0.1.13"]
 
 [[tools."npm:textlint"]]
 version = "15.8.0"
