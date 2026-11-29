@@ -13,10 +13,10 @@ targets:
 dependencies:
   apm:
     # Browser automation / web fetching
-    - vercel-labs/agent-browser#0a923358ea989d7602f0d06507ad3447c62ffe9b # v0.44.0
+    - vercel-labs/agent-browser#f0a98351ec920bd826b22c98dacf8414f04b9832 # v0.45.0
     - yusukebe/ax#0ddd8a748ae2401ae344f536f6e8dded890fcdbf # v0.1.25
     # Japanese proofreading (rewrite AI-generated Japanese into natural Japanese)
-    - nanaism/yomiyasu#fbd4e420fb71a6ba90f475898cf611ccb6a08cb2 # v3.4.0
+    - nanaism/yomiyasu#3979c750b5e1fe9892bd47bb354f0fb51d534ff2 # v3.4.1
     # Official Nushell skills (nushell org / nu_scripts)
     # No tags upstream, so this stays on a branch: APM updates it (`apm update`, or the
     # scheduled relock that re-resolves `main`). Renovate does not touch branch refs.
