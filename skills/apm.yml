@@ -10,6 +10,7 @@ targets:
   - codex
   - opencode
 
+# apm.lock.yaml is regenerated on the PR by .github/workflows/skills-relock.yml whenever this file changes.
 dependencies:
   apm:
     # Browser automation / web fetching

@@ -45,9 +45,11 @@ else { & ./tools/ci/skills-verify.ps1 -SkipAudit }
     def test_verification_replays_lock_without_resolving_refs(self):
         self.assertEqual(self.invoke(), [["install", "--global", "--frozen"]])
 
-    def test_relock_refreshes_refs_and_records_deployment_inventory(self):
+    def test_relock_resolves_from_pins_and_records_deployment_inventory(self):
+        # Relock starts without the old lock (its hashes may come from an older APM) and resolves
+        # from the SHA pins in apm.yml, then install records the deployment inventory.
         self.assertEqual(self.invoke(relock=True), [
-            ["lock", "--global", "--update"], ["install", "--global"],
+            ["lock", "--global"], ["install", "--global", "--no-frozen"],
         ])
 
 
