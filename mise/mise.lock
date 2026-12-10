@@ -829,10 +829,10 @@ backend = "npm:openclaw"
 specifiers = ["2026.11.10"]
 
 [[tools."npm:secretlint"]]
-version = "13.0.7"
-aube = { path = "locks/npm-secretlint/13.0.7", digest = "sha256:1c0ad03a0f5a9c9f7ab3bc1a008ddac25ceb3156fc72469077e0afddc8053bf4" }
+version = "14.1.0"
+aube = { path = "locks/npm-secretlint/14.1.0", digest = "sha256:9adc7db751fd1de451cc652e6664425889871f5a65fc2259b8cd211c4a78d54d" }
 backend = "npm:secretlint"
-specifiers = ["13.0.7"]
+specifiers = ["14.1.0"]
 
 [[tools."npm:t3"]]
 version = "0.1.13"
