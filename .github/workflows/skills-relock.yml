@@ -39,6 +39,10 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}   # 可変 ref を避ける（TOCTOU）
           persist-credentials: false # push via gh auth setup-git
 
+      - uses: ./.github/actions/mise-setup
+        with:
+          cache: true
+          install_args: github:microsoft/apm
       - name: APM を導入
         shell: pwsh
         run: ./tools/ci/install-apm.ps1

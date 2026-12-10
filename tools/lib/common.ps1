@@ -29,11 +29,10 @@ function Test-Native {
 # Resolve the apm CLI (PATH, then the winget package location)
 function Resolve-Apm {
     $apm = (Get-Command apm -ErrorAction SilentlyContinue).Source
-    if (-not $apm) {
-        $apm = Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\Microsoft.APM_*" -Recurse -Filter 'apm.exe' -ErrorAction SilentlyContinue |
-               Select-Object -First 1 -ExpandProperty FullName
+    if (-not $apm -and (Get-Command mise -ErrorAction SilentlyContinue)) {
+        $apm = (& mise which apm 2>$null | Select-Object -First 1)
     }
-    if (-not $apm) { throw "apm CLI が見つかりません（winget: Microsoft.APM）" }
+    if (-not $apm) { throw "apm CLI が見つかりません（mise: github:microsoft/apm）" }
     return $apm
 }
 
