@@ -46,8 +46,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/mise-setup
         with:
-          cache: true
-          install_args: github:microsoft/apm
+          install: false
       - name: APM を導入
         shell: pwsh
         run: ./tools/ci/install-apm.ps1

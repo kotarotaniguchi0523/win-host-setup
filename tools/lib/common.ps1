@@ -28,10 +28,12 @@ function Test-Native {
 
 # Resolve the apm CLI (PATH, then the winget package location)
 function Resolve-Apm {
-    $apm = (Get-Command apm -ErrorAction SilentlyContinue).Source
-    if (-not $apm -and (Get-Command mise -ErrorAction SilentlyContinue)) {
-        $apm = (& mise which apm 2>$null | Select-Object -First 1)
+    # CI: tools/ci/install-apm.ps1 exports APM_DIR. Host: mise puts apm on PATH.
+    if ($env:APM_DIR) {
+        $exe = Join-Path $env:APM_DIR 'apm.exe'
+        if (Test-Path $exe) { return $exe }
     }
+    $apm = (Get-Command apm -ErrorAction SilentlyContinue).Source
     if (-not $apm) { throw "apm CLI が見つかりません（mise: github:microsoft/apm）" }
     return $apm
 }
