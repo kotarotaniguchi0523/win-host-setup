@@ -8,7 +8,7 @@
   ],
   "timezone": "Asia/Tokyo",
   "schedule": [
-    "before 6am every weekday"
+    "before 6am every day"
   ],
   "minimumReleaseAge": "2 days",
   "labels": [
@@ -22,32 +22,15 @@
   "rebaseWhen": "auto",
   "prConcurrentLimit": 3,
   "prHourlyLimit": 0,
-  "branchConcurrentLimit": 0,
   "packageRules": [
     {
-      "description": "グループ1: mise のツール一式を 1 PR にまとめる",
-      "matchManagers": [
-        "mise"
-      ],
-      "groupName": "mise tools",
-      "groupSlug": "mise-tools"
+      "description": "Update each dependency independently, including preset groups",
+      "matchPackageNames": ["*"],
+      "groupName": null
     },
     {
-      "description": "グループ2: GitHub Actions 一式を 1 PR にまとめる（コミット SHA 固定）",
-      "matchManagers": [
-        "github-actions"
-      ],
-      "groupName": "GitHub Actions",
-      "groupSlug": "github-actions",
+      "matchManagers": ["github-actions"],
       "pinDigests": true
-    },
-    {
-      "description": "グループ3: Skills（APM）を 1 PR にまとめる（apm.yml の owner/repo#ref を更新）",
-      "matchManagers": [
-        "apm"
-      ],
-      "groupName": "Skills (APM)",
-      "groupSlug": "skills-apm"
     },
     {
       "description": "mise / APM の lock は relock ワークフローが再生成する。Mend hosted の Renovate は mise lock / apm install を実行できない（unsafe execution / CLI 無し）ため、artifact 更新は試行しない",
@@ -84,7 +67,7 @@
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": [
-      "before 6am on the first day of the month"
+      "before 6am every day"
     ]
   },
   "vulnerabilityAlerts": {
