@@ -75,11 +75,11 @@
     "labels": [
       "security"
     ],
-    "description": "Security updates can open at any time once the fixed release is two days old.",
+    "description": "Dependabot / OSV のアラート由来の更新は、スケジュール・リリース経過日数・Dashboard 承認・automerge 制限をすべて迂回して、即座に PR を作り即座にマージする",
     "schedule": [
       "at any time"
     ],
-    "minimumReleaseAge": "2 days",
+    "minimumReleaseAge": null,
     "dependencyDashboardApproval": false,
     "groupName": null,
     "automerge": true,
