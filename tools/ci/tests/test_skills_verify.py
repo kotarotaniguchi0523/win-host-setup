@@ -49,7 +49,7 @@ else { & ./tools/ci/skills-verify.ps1 -SkipAudit }
         # Relock starts without the old lock (its hashes may come from an older APM) and resolves
         # from the SHA pins in apm.yml, then install records the deployment inventory.
         self.assertEqual(self.invoke(relock=True), [
-            ["lock", "--global"], ["install", "--global"],
+            ["lock", "--global"], ["install", "--global", "--no-frozen"],
         ])
 
 

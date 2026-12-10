@@ -36,7 +36,8 @@ try {
         Invoke-Native $apm @('lock', '--global') -What 'apm lock --global'
         # lock resolves refs, while install records the complete deployment
         # inventory required by a subsequent --frozen run.
-        Invoke-Native $apm @('install', '--global') -What 'apm install --global (relock inventory)'
+        # APM >= 0.38 treats a plain install as frozen once a lock exists, so ask for --no-frozen.
+        Invoke-Native $apm @('install', '--global', '--no-frozen') -What 'apm install --global --no-frozen (relock inventory)'
     } else {
         if (-not (Test-Path $repoLck)) { throw 'skills/apm.lock.yaml is required for frozen verification' }
         Invoke-Native $apm @('install', '--global', '--frozen') -What 'apm install --global --frozen'
