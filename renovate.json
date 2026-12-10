@@ -8,7 +8,7 @@
   ],
   "timezone": "Asia/Tokyo",
   "schedule": [
-    "before 6am every weekday"
+    "before 6am every day"
   ],
   "minimumReleaseAge": "2 days",
   "labels": [
@@ -67,7 +67,7 @@
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": [
-      "before 6am on the first day of the month"
+      "before 6am every day"
     ]
   },
   "vulnerabilityAlerts": {
@@ -75,11 +75,11 @@
     "labels": [
       "security"
     ],
-    "description": "Dependabot / OSV のアラート由来の更新は、スケジュール・リリース経過日数・Dashboard 承認・automerge 制限をすべて迂回して、即座に PR を作り即座にマージする",
+    "description": "Security updates can open at any time once the fixed release is two days old.",
     "schedule": [
       "at any time"
     ],
-    "minimumReleaseAge": null,
+    "minimumReleaseAge": "2 days",
     "dependencyDashboardApproval": false,
     "groupName": null,
     "automerge": true,
