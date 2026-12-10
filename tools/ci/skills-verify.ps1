@@ -58,11 +58,12 @@ function Get-Pins([string]$Path) {
 }
 
 if (Test-Path $repoLck) {
-    $expected = Get-Pins $repoLck
-    $actual   = Get-Pins (Join-Path $apmHome 'apm.lock.yaml')
+    $expected = @(Get-Pins $repoLck)
+    $actual   = @(Get-Pins (Join-Path $apmHome 'apm.lock.yaml'))
     Write-Host "--- リポジトリ ---"; $expected
     Write-Host "--- CI 生成 ---";     $actual
-    $diff = Compare-Object $expected $actual
+    # Compare-Object refuses an empty side, so an empty side is a difference unless both are empty
+    $diff = if ($expected.Count -and $actual.Count) { Compare-Object $expected $actual } else { $expected.Count + $actual.Count }
 # Under -SkipAudit (for relock) the lock is expected to be old, so do not stop on drift
     if ($diff -and -not $SkipAudit) {
         throw "apm.lock.yaml のピン（repo_url / resolved_commit）が一致しません。tools/skills-apply.ps1 -Lock または tools/sync.ps1 を実行してください。"
