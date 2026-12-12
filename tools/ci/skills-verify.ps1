@@ -23,15 +23,21 @@ Write-Host "[i] apm: $apm"
 
 New-Item -ItemType Directory -Force -Path $apmHome | Out-Null
 Copy-Item $repoYml (Join-Path $apmHome 'apm.yml') -Force
-if (Test-Path $repoLck) { Copy-Item $repoLck (Join-Path $apmHome 'apm.lock.yaml') -Force }
+# Relock resolves from apm.yml alone (every entry is pinned to a commit SHA), like mac-host-setup's
+# tools/ci/skills-lock.sh. Seeding the old lock would make APM compare content hashes recorded by an
+# older APM (0.35.0 hashed virtual packages differently) and refuse the update.
+$seedLock = Join-Path $apmHome 'apm.lock.yaml'
+if ($Relock) { Remove-Item $seedLock -Force -ErrorAction SilentlyContinue }
+elseif (Test-Path $repoLck) { Copy-Item $repoLck $seedLock -Force }
 
 Push-Location $apmHome
 try {
     if ($Relock) {
-        Invoke-Native $apm @('lock', '--global', '--update') -What 'apm lock --global --update'
+        Invoke-Native $apm @('lock', '--global') -What 'apm lock --global'
         # lock resolves refs, while install records the complete deployment
         # inventory required by a subsequent --frozen run.
-        Invoke-Native $apm @('install', '--global') -What 'apm install --global (relock inventory)'
+        # APM >= 0.38 treats a plain install as frozen once a lock exists, so ask for --no-frozen.
+        Invoke-Native $apm @('install', '--global', '--no-frozen') -What 'apm install --global --no-frozen (relock inventory)'
     } else {
         if (-not (Test-Path $repoLck)) { throw 'skills/apm.lock.yaml is required for frozen verification' }
         Invoke-Native $apm @('install', '--global', '--frozen') -What 'apm install --global --frozen'
@@ -53,11 +59,12 @@ function Get-Pins([string]$Path) {
 }
 
 if (Test-Path $repoLck) {
-    $expected = Get-Pins $repoLck
-    $actual   = Get-Pins (Join-Path $apmHome 'apm.lock.yaml')
+    $expected = @(Get-Pins $repoLck)
+    $actual   = @(Get-Pins (Join-Path $apmHome 'apm.lock.yaml'))
     Write-Host "--- リポジトリ ---"; $expected
     Write-Host "--- CI 生成 ---";     $actual
-    $diff = Compare-Object $expected $actual
+    # Compare-Object refuses an empty side, so an empty side is a difference unless both are empty
+    $diff = if ($expected.Count -and $actual.Count) { Compare-Object $expected $actual } else { $expected.Count + $actual.Count }
 # Under -SkipAudit (for relock) the lock is expected to be old, so do not stop on drift
     if ($diff -and -not $SkipAudit) {
         throw "apm.lock.yaml のピン（repo_url / resolved_commit）が一致しません。tools/skills-apply.ps1 -Lock または tools/sync.ps1 を実行してください。"

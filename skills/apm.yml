@@ -10,6 +10,7 @@ targets:
   - codex
   - opencode
 
+# apm.lock.yaml is regenerated on the PR by .github/workflows/skills-relock.yml whenever this file changes.
 dependencies:
   apm:
     # Browser automation / web fetching
@@ -20,7 +21,7 @@ dependencies:
     # Official Nushell skills (nushell org / nu_scripts)
     # No tags upstream, so this stays on a branch: APM updates it (`apm update`, or the
     # scheduled relock that re-resolves `main`). Renovate does not touch branch refs.
-    - nushell/nu_scripts#9bd0c65b9eee45ee748bfba00b2ac50c2fb62c10 # main
+    - nushell/nu_scripts#2a068d1e16640b2ff616192e969f0908861537e6 # main
     # Explanation / diagram skills (by mizchi). No tags upstream: same APM-managed branch ref.
     - mizchi/explainer#752da7c687e767c3efd8ea79f63c5f4f3d76e7b5 # main
     # Official Waza skills (Skill evaluation CLI operation / interaction)

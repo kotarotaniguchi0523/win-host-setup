@@ -1,5 +1,8 @@
-lockfile_version: '1'
-apm_version: 0.35.0
+lockfile_version: '4'
+apm_version: 0.39.1
+manifest_targets:
+- codex
+- opencode
 dependencies:
 - repo_url: microsoft/waza
   name: waza
@@ -12,13 +15,21 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/waza
+  - .agents/skills/waza/LICENSE
   - .agents/skills/waza/SKILL.md
   - .config/opencode/skills/waza
+  - .config/opencode/skills/waza/LICENSE
   - .config/opencode/skills/waza/SKILL.md
   deployed_file_hashes:
+    .agents/skills/waza/LICENSE: sha256:7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
     .agents/skills/waza/SKILL.md: sha256:e7ef60562bbf3535d7ca4b8b8b9d5c65bd210a37a03ef00e19e43be16b4f960e
+    .config/opencode/skills/waza/LICENSE: sha256:7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
     .config/opencode/skills/waza/SKILL.md: sha256:e7ef60562bbf3535d7ca4b8b8b9d5c65bd210a37a03ef00e19e43be16b4f960e
-  content_hash: sha256:2f23489639fec953559f61dedd389a8399b06b997adc517f214daa53aab63ec9
+  content_hash: sha256:24d8325792a7b2bf4b2ea8803159721adda1bf8bd8ba01a0b9ef8fd9debb3824
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
 - repo_url: microsoft/waza
   name: waza-interactive
   host: github.com
@@ -30,17 +41,25 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/waza-interactive
+  - .agents/skills/waza-interactive/LICENSE
   - .agents/skills/waza-interactive/SKILL.md
   - .agents/skills/waza-interactive/tests/eval.yaml
   - .config/opencode/skills/waza-interactive
+  - .config/opencode/skills/waza-interactive/LICENSE
   - .config/opencode/skills/waza-interactive/SKILL.md
   - .config/opencode/skills/waza-interactive/tests/eval.yaml
   deployed_file_hashes:
+    .agents/skills/waza-interactive/LICENSE: sha256:7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
     .agents/skills/waza-interactive/SKILL.md: sha256:6976d7c90efce2fa934871265085abaceb59bc722d6218307c7a1d962838be71
     .agents/skills/waza-interactive/tests/eval.yaml: sha256:fdb84af4a57da4ad360f1bbf35d34b7ae786586f3c73f8abff2a5ff63ced8e00
+    .config/opencode/skills/waza-interactive/LICENSE: sha256:7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
     .config/opencode/skills/waza-interactive/SKILL.md: sha256:6976d7c90efce2fa934871265085abaceb59bc722d6218307c7a1d962838be71
     .config/opencode/skills/waza-interactive/tests/eval.yaml: sha256:fdb84af4a57da4ad360f1bbf35d34b7ae786586f3c73f8abff2a5ff63ced8e00
-  content_hash: sha256:a6b13d067eb1e4ace721316c4fbb31a8f20ed994104fc6864de90d1982a1b5b4
+  content_hash: sha256:c732ed2247f82ce9e0ce8560afcee88793aabdfdde126d45116be9bbaaac583d
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
 - repo_url: mizchi/explainer
   name: explainer
   host: github.com
@@ -50,6 +69,7 @@ dependencies:
   package_type: marketplace_plugin
   deployed_files:
   - .agents/skills/d2-diagram
+  - .agents/skills/d2-diagram/LICENSE
   - .agents/skills/d2-diagram/SKILL.md
   - .agents/skills/d2-diagram/assets/d2-facts.mjs
   - .agents/skills/d2-diagram/assets/vlmkit-workspace.d2
@@ -57,14 +77,17 @@ dependencies:
   - .agents/skills/d2-diagram/assets/vlmkit-workspace.svg
   - .agents/skills/d2-diagram/assets/vlmkit-workspace.txt
   - .agents/skills/d2-slides
+  - .agents/skills/d2-slides/LICENSE
   - .agents/skills/d2-slides/SKILL.md
   - .agents/skills/d2-slides/assets/build-deck.mjs
   - .agents/skills/d2-slides/assets/deck-review.mjs
   - .agents/skills/explainer
   - .agents/skills/explainer-book
+  - .agents/skills/explainer-book/LICENSE
   - .agents/skills/explainer-book/SKILL.md
   - .agents/skills/explainer-book/references/book-json.md
   - .agents/skills/explainer-book/scripts/verify-book.mjs
+  - .agents/skills/explainer/LICENSE
   - .agents/skills/explainer/SKILL.md
   - .agents/skills/explainer/references/figures.md
   - .agents/skills/explainer/references/persona.md
@@ -93,6 +116,7 @@ dependencies:
   - .agents/skills/first-reader/scripts/signals.py
   - .agents/skills/first-reader/scripts/skim.py
   - .config/opencode/skills/d2-diagram
+  - .config/opencode/skills/d2-diagram/LICENSE
   - .config/opencode/skills/d2-diagram/SKILL.md
   - .config/opencode/skills/d2-diagram/assets/d2-facts.mjs
   - .config/opencode/skills/d2-diagram/assets/vlmkit-workspace.d2
@@ -100,14 +124,17 @@ dependencies:
   - .config/opencode/skills/d2-diagram/assets/vlmkit-workspace.svg
   - .config/opencode/skills/d2-diagram/assets/vlmkit-workspace.txt
   - .config/opencode/skills/d2-slides
+  - .config/opencode/skills/d2-slides/LICENSE
   - .config/opencode/skills/d2-slides/SKILL.md
   - .config/opencode/skills/d2-slides/assets/build-deck.mjs
   - .config/opencode/skills/d2-slides/assets/deck-review.mjs
   - .config/opencode/skills/explainer
   - .config/opencode/skills/explainer-book
+  - .config/opencode/skills/explainer-book/LICENSE
   - .config/opencode/skills/explainer-book/SKILL.md
   - .config/opencode/skills/explainer-book/references/book-json.md
   - .config/opencode/skills/explainer-book/scripts/verify-book.mjs
+  - .config/opencode/skills/explainer/LICENSE
   - .config/opencode/skills/explainer/SKILL.md
   - .config/opencode/skills/explainer/references/figures.md
   - .config/opencode/skills/explainer/references/persona.md
@@ -136,18 +163,22 @@ dependencies:
   - .config/opencode/skills/first-reader/scripts/signals.py
   - .config/opencode/skills/first-reader/scripts/skim.py
   deployed_file_hashes:
+    .agents/skills/d2-diagram/LICENSE: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
     .agents/skills/d2-diagram/SKILL.md: sha256:05df931fb5898b19cb48010f5b81e351710f2b4bd34ca5ae37d79a878aa5ad51
     .agents/skills/d2-diagram/assets/d2-facts.mjs: sha256:a25e7de35f825471e1d3ac489b43ad708e1d1c96798799be6ee11885ab2e1c46
     .agents/skills/d2-diagram/assets/vlmkit-workspace.d2: sha256:804efdc26fb2901c5e6e4a304ea381a1c8e9c10fa115f0618c2b7f90532613a6
     .agents/skills/d2-diagram/assets/vlmkit-workspace.facts.json: sha256:3f200a53d735a1b15cb72ee4245c1be8f8a45c0e0c969474e148ff1adc4eb70b
     .agents/skills/d2-diagram/assets/vlmkit-workspace.svg: sha256:c19f20b0e57758212129b4880f3c81d8366d010977023fda1107eac79aae596d
     .agents/skills/d2-diagram/assets/vlmkit-workspace.txt: sha256:c860b54459f265a1eb275b668cd354ed0cb7a6232a6e6777069bb46652434a7a
+    .agents/skills/d2-slides/LICENSE: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
     .agents/skills/d2-slides/SKILL.md: sha256:f18527eca8884179634e387beb566dd2e701f9e8d02fcd57bd981cacd8dad1f7
     .agents/skills/d2-slides/assets/build-deck.mjs: sha256:13c126da6bb36d0d4a1b833c9b76a72862a99fb6eabff563b884acb0663371d0
     .agents/skills/d2-slides/assets/deck-review.mjs: sha256:debb19d0fefd3531eadc9cddeb991b3be754c05cec696b3b74ac3acd7ad8852d
+    .agents/skills/explainer-book/LICENSE: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
     .agents/skills/explainer-book/SKILL.md: sha256:3e6311339fe3be70e1e86a17642d03f7bf02d594793d105ebc8a2cbe8deee769
     .agents/skills/explainer-book/references/book-json.md: sha256:2e293744f0ce6ba987f718ad9291d05be4194cfb5099bc83c1e16e752870222d
     .agents/skills/explainer-book/scripts/verify-book.mjs: sha256:31e3f98750f0266f840486f792a67aa18f6c7b82b617884705aa809708307374
+    .agents/skills/explainer/LICENSE: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
     .agents/skills/explainer/SKILL.md: sha256:99e089961affbf6f52dcc9ddb78ef4af886c35cb4b1616d350888b72e93778ea
     .agents/skills/explainer/references/figures.md: sha256:84fd0e8cb8c82d98520241f6dec71147f8f0d0c160df335c0c5cb88e8e885912
     .agents/skills/explainer/references/persona.md: sha256:701c296db39bf22c0afff3a97a256cf98f8ed5427d9408d241f0222f344d518e
@@ -174,18 +205,22 @@ dependencies:
     .agents/skills/first-reader/scripts/room_template.html: sha256:8631c113a79ff74c25df88267342a690badc634a3fe6d9e578d48d8d7da0f32e
     .agents/skills/first-reader/scripts/signals.py: sha256:4e9096ac2e5dac1ff8707689e9b816f6cc52de9872b5ed42d2342cb012f981aa
     .agents/skills/first-reader/scripts/skim.py: sha256:47ceffc0b6c2a737e206a97b34fba2dff493e328bb8f68c371fd810201335ecb
+    .config/opencode/skills/d2-diagram/LICENSE: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
     .config/opencode/skills/d2-diagram/SKILL.md: sha256:05df931fb5898b19cb48010f5b81e351710f2b4bd34ca5ae37d79a878aa5ad51
     .config/opencode/skills/d2-diagram/assets/d2-facts.mjs: sha256:a25e7de35f825471e1d3ac489b43ad708e1d1c96798799be6ee11885ab2e1c46
     .config/opencode/skills/d2-diagram/assets/vlmkit-workspace.d2: sha256:804efdc26fb2901c5e6e4a304ea381a1c8e9c10fa115f0618c2b7f90532613a6
     .config/opencode/skills/d2-diagram/assets/vlmkit-workspace.facts.json: sha256:3f200a53d735a1b15cb72ee4245c1be8f8a45c0e0c969474e148ff1adc4eb70b
     .config/opencode/skills/d2-diagram/assets/vlmkit-workspace.svg: sha256:c19f20b0e57758212129b4880f3c81d8366d010977023fda1107eac79aae596d
     .config/opencode/skills/d2-diagram/assets/vlmkit-workspace.txt: sha256:c860b54459f265a1eb275b668cd354ed0cb7a6232a6e6777069bb46652434a7a
+    .config/opencode/skills/d2-slides/LICENSE: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
     .config/opencode/skills/d2-slides/SKILL.md: sha256:f18527eca8884179634e387beb566dd2e701f9e8d02fcd57bd981cacd8dad1f7
     .config/opencode/skills/d2-slides/assets/build-deck.mjs: sha256:13c126da6bb36d0d4a1b833c9b76a72862a99fb6eabff563b884acb0663371d0
     .config/opencode/skills/d2-slides/assets/deck-review.mjs: sha256:debb19d0fefd3531eadc9cddeb991b3be754c05cec696b3b74ac3acd7ad8852d
+    .config/opencode/skills/explainer-book/LICENSE: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
     .config/opencode/skills/explainer-book/SKILL.md: sha256:3e6311339fe3be70e1e86a17642d03f7bf02d594793d105ebc8a2cbe8deee769
     .config/opencode/skills/explainer-book/references/book-json.md: sha256:2e293744f0ce6ba987f718ad9291d05be4194cfb5099bc83c1e16e752870222d
     .config/opencode/skills/explainer-book/scripts/verify-book.mjs: sha256:31e3f98750f0266f840486f792a67aa18f6c7b82b617884705aa809708307374
+    .config/opencode/skills/explainer/LICENSE: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
     .config/opencode/skills/explainer/SKILL.md: sha256:99e089961affbf6f52dcc9ddb78ef4af886c35cb4b1616d350888b72e93778ea
     .config/opencode/skills/explainer/references/figures.md: sha256:84fd0e8cb8c82d98520241f6dec71147f8f0d0c160df335c0c5cb88e8e885912
     .config/opencode/skills/explainer/references/persona.md: sha256:701c296db39bf22c0afff3a97a256cf98f8ed5427d9408d241f0222f344d518e
@@ -212,14 +247,45 @@ dependencies:
     .config/opencode/skills/first-reader/scripts/room_template.html: sha256:8631c113a79ff74c25df88267342a690badc634a3fe6d9e578d48d8d7da0f32e
     .config/opencode/skills/first-reader/scripts/signals.py: sha256:4e9096ac2e5dac1ff8707689e9b816f6cc52de9872b5ed42d2342cb012f981aa
     .config/opencode/skills/first-reader/scripts/skim.py: sha256:47ceffc0b6c2a737e206a97b34fba2dff493e328bb8f68c371fd810201335ecb
-  content_hash: sha256:c2b7ac906a6fd9b32440a5c547a3aa4a384b9d759cc1eb2ff54692de2b381154
+  content_hash: sha256:79ee6a07de67faee7823912e8354c98c1076504a26cb0b81e35141f3025d3c51
   declared_license: MIT
+  carried_licenses:
+  - path: .apm/skills/d2-diagram/LICENSE
+    source: LICENSE
+    hash: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
+  - path: .apm/skills/d2-slides/LICENSE
+    source: LICENSE
+    hash: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
+  - path: .apm/skills/explainer-book/LICENSE
+    source: LICENSE
+    hash: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
+  - path: .apm/skills/explainer/LICENSE
+    source: LICENSE
+    hash: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
+  - path: .claude/skills/explainer-book/LICENSE
+    source: LICENSE
+    hash: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
+  - path: .claude/skills/explainer/LICENSE
+    source: LICENSE
+    hash: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
+  - path: skills/d2-diagram/LICENSE
+    source: LICENSE
+    hash: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
+  - path: skills/d2-slides/LICENSE
+    source: LICENSE
+    hash: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
+  - path: skills/explainer-book/LICENSE
+    source: LICENSE
+    hash: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
+  - path: skills/explainer/LICENSE
+    source: LICENSE
+    hash: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
 - repo_url: nanaism/yomiyasu
   name: yomiyasu
   host: github.com
-  resolved_commit: fbd4e420fb71a6ba90f475898cf611ccb6a08cb2
-  resolved_ref: fbd4e420fb71a6ba90f475898cf611ccb6a08cb2
-  version: 3.4.0
+  resolved_commit: 3979c750b5e1fe9892bd47bb354f0fb51d534ff2
+  resolved_ref: 3979c750b5e1fe9892bd47bb354f0fb51d534ff2
+  version: 3.4.1
   package_type: marketplace_plugin
   deployed_files:
   - .agents/skills/yomiyasu
@@ -310,7 +376,7 @@ dependencies:
   - .config/opencode/skills/yomiyasu/scripts/yomiyasu_lint.py
   deployed_file_hashes:
     .agents/skills/yomiyasu/LICENSE: sha256:79d802f15bc8caf67f1a83c1bdbe214ccb41a0a0275f9046b329b89c65ee1fca
-    .agents/skills/yomiyasu/SKILL.md: sha256:ba1d3b97c8be72197657aed989f72e470cbd51e2165003a402770ba341ede44b
+    .agents/skills/yomiyasu/SKILL.md: sha256:e12341e6a5ca956be2589cfcd5fa5675913add02ddd168c5d5cd04f0b22fb709
     .agents/skills/yomiyasu/UNICODE-LICENSE.txt: sha256:e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96
     .agents/skills/yomiyasu/assets/algo-artis.png: sha256:57c7c204d43d0e2873e3b61221db3ac4ba75a7ce29271a6deaeb3bd09f26fdec
     .agents/skills/yomiyasu/references/audience.md: sha256:451a18af660be00065b89cf2c977711cc8c30b02a05643172fda758a083b7038
@@ -346,13 +412,13 @@ dependencies:
     .agents/skills/yomiyasu/references/rephrase-test.md: sha256:1086593de2fbcbcc577ca68c155d441f9fbe3bb72a229340cb639b4538207304
     .agents/skills/yomiyasu/references/review-points.md: sha256:fb187881f99ad3e0a945b1e011597299b8af7ca6af7da78071c459cc13ea87ea
     .agents/skills/yomiyasu/references/slop-catalog.md: sha256:25b38064d9d192d63bf1b5552df291608cf12534d675c4f7ee0a6ccf9d11fb00
-    .agents/skills/yomiyasu/scripts/markdown_visibility.py: sha256:075cc96b57c92f22524a99a5a86029dd6f92929779a35a88506785aff0a60405
-    .agents/skills/yomiyasu/scripts/yomiyasu_check.py: sha256:adea9fe223c4f022d23ed523016f21763239bc9db351430520b376cb645347ce
-    .agents/skills/yomiyasu/scripts/yomiyasu_diff.py: sha256:3f837c1022d8c3697240276158a0999ec8637c159772e9e1a879b6ce94028d19
-    .agents/skills/yomiyasu/scripts/yomiyasu_hook.py: sha256:c5cf0a3ce95038f87196cbb860f48e68cdf5a86693d529a73239fb42fbf59a7f
-    .agents/skills/yomiyasu/scripts/yomiyasu_lint.py: sha256:02b2c69969dcc7cb6e368f19ff617a8603b50b0a387d9ebc96796d4def5ecec9
+    .agents/skills/yomiyasu/scripts/markdown_visibility.py: sha256:94d64b9e09386842b750944f6eb553ca0a0034cbc96be992a576d00ff985e27f
+    .agents/skills/yomiyasu/scripts/yomiyasu_check.py: sha256:49b5a3492a6d1ac98085e8e34a5a0df6b813b9109159fe145004e7baee135844
+    .agents/skills/yomiyasu/scripts/yomiyasu_diff.py: sha256:275625a234f8b00b7dfcddb5084dd1a629a0d0213df02c348420987fd3c54ab1
+    .agents/skills/yomiyasu/scripts/yomiyasu_hook.py: sha256:9ae600e4f04db0435c39830f65752f727e2db31918a2eaa005129015f0d9b854
+    .agents/skills/yomiyasu/scripts/yomiyasu_lint.py: sha256:d536a6d2256c559e60ab4ca237eb9f6ac34f277e5b5c284bd5640b9c39171b53
     .config/opencode/skills/yomiyasu/LICENSE: sha256:79d802f15bc8caf67f1a83c1bdbe214ccb41a0a0275f9046b329b89c65ee1fca
-    .config/opencode/skills/yomiyasu/SKILL.md: sha256:ba1d3b97c8be72197657aed989f72e470cbd51e2165003a402770ba341ede44b
+    .config/opencode/skills/yomiyasu/SKILL.md: sha256:e12341e6a5ca956be2589cfcd5fa5675913add02ddd168c5d5cd04f0b22fb709
     .config/opencode/skills/yomiyasu/UNICODE-LICENSE.txt: sha256:e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96
     .config/opencode/skills/yomiyasu/assets/algo-artis.png: sha256:57c7c204d43d0e2873e3b61221db3ac4ba75a7ce29271a6deaeb3bd09f26fdec
     .config/opencode/skills/yomiyasu/references/audience.md: sha256:451a18af660be00065b89cf2c977711cc8c30b02a05643172fda758a083b7038
@@ -388,12 +454,12 @@ dependencies:
     .config/opencode/skills/yomiyasu/references/rephrase-test.md: sha256:1086593de2fbcbcc577ca68c155d441f9fbe3bb72a229340cb639b4538207304
     .config/opencode/skills/yomiyasu/references/review-points.md: sha256:fb187881f99ad3e0a945b1e011597299b8af7ca6af7da78071c459cc13ea87ea
     .config/opencode/skills/yomiyasu/references/slop-catalog.md: sha256:25b38064d9d192d63bf1b5552df291608cf12534d675c4f7ee0a6ccf9d11fb00
-    .config/opencode/skills/yomiyasu/scripts/markdown_visibility.py: sha256:075cc96b57c92f22524a99a5a86029dd6f92929779a35a88506785aff0a60405
-    .config/opencode/skills/yomiyasu/scripts/yomiyasu_check.py: sha256:adea9fe223c4f022d23ed523016f21763239bc9db351430520b376cb645347ce
-    .config/opencode/skills/yomiyasu/scripts/yomiyasu_diff.py: sha256:3f837c1022d8c3697240276158a0999ec8637c159772e9e1a879b6ce94028d19
-    .config/opencode/skills/yomiyasu/scripts/yomiyasu_hook.py: sha256:c5cf0a3ce95038f87196cbb860f48e68cdf5a86693d529a73239fb42fbf59a7f
-    .config/opencode/skills/yomiyasu/scripts/yomiyasu_lint.py: sha256:02b2c69969dcc7cb6e368f19ff617a8603b50b0a387d9ebc96796d4def5ecec9
-  content_hash: sha256:11eeb5a72d051351bc58e74d5fd88e5316877e71446ccc78dc79d29a4f7f4e3f
+    .config/opencode/skills/yomiyasu/scripts/markdown_visibility.py: sha256:94d64b9e09386842b750944f6eb553ca0a0034cbc96be992a576d00ff985e27f
+    .config/opencode/skills/yomiyasu/scripts/yomiyasu_check.py: sha256:49b5a3492a6d1ac98085e8e34a5a0df6b813b9109159fe145004e7baee135844
+    .config/opencode/skills/yomiyasu/scripts/yomiyasu_diff.py: sha256:275625a234f8b00b7dfcddb5084dd1a629a0d0213df02c348420987fd3c54ab1
+    .config/opencode/skills/yomiyasu/scripts/yomiyasu_hook.py: sha256:9ae600e4f04db0435c39830f65752f727e2db31918a2eaa005129015f0d9b854
+    .config/opencode/skills/yomiyasu/scripts/yomiyasu_lint.py: sha256:d536a6d2256c559e60ab4ca237eb9f6ac34f277e5b5c284bd5640b9c39171b53
+  content_hash: sha256:01227c0d5f97adef090512ae96f69bc7e619a157f72d47ff2460fe3640351974
   declared_license: MIT
 - repo_url: nushell/nu_scripts
   name: nu_scripts
@@ -404,6 +470,7 @@ dependencies:
   package_type: skill_bundle
   deployed_files:
   - .agents/skills/nushell
+  - .agents/skills/nushell/LICENSE
   - .agents/skills/nushell/SKILL.md
   - .agents/skills/nushell/references/advanced.md
   - .agents/skills/nushell/references/bash-equivalents.md
@@ -412,6 +479,7 @@ dependencies:
   - .agents/skills/nushell/references/http-transport.md
   - .agents/skills/nushell/references/types-and-syntax.md
   - .config/opencode/skills/nushell
+  - .config/opencode/skills/nushell/LICENSE
   - .config/opencode/skills/nushell/SKILL.md
   - .config/opencode/skills/nushell/references/advanced.md
   - .config/opencode/skills/nushell/references/bash-equivalents.md
@@ -420,6 +488,7 @@ dependencies:
   - .config/opencode/skills/nushell/references/http-transport.md
   - .config/opencode/skills/nushell/references/types-and-syntax.md
   deployed_file_hashes:
+    .agents/skills/nushell/LICENSE: sha256:e340adb656c377e1f74a135f8659a1869a8c7fbe8a97ff23e1e29a755c22a6f2
     .agents/skills/nushell/SKILL.md: sha256:ac37c43a550059697159ff6b1d2c4c6ac04fc85a7a11b25827745ec42c4fa517
     .agents/skills/nushell/references/advanced.md: sha256:9b7feb587cf4e124653a85a11b7829eaf975b8ccaa2de7399fcc489a913aa6ff
     .agents/skills/nushell/references/bash-equivalents.md: sha256:90af0a6769182eea9c1b24a0c0605b1462749726a1432af5025ec2dbbc33ad95
@@ -427,6 +496,7 @@ dependencies:
     .agents/skills/nushell/references/data-analysis.md: sha256:50e1fd9fc366ceb7cad11d78ef448b095d304a6d8e99f751daa969eab4d1236b
     .agents/skills/nushell/references/http-transport.md: sha256:080ad01ee92b9e28c76be0f2d358a9deef9d84a2dd4e73ca44eb1af0373a2b1e
     .agents/skills/nushell/references/types-and-syntax.md: sha256:c24386f664b9c525457ab2265a1510af286b8abbaa05476fcb84cff8584f8f13
+    .config/opencode/skills/nushell/LICENSE: sha256:e340adb656c377e1f74a135f8659a1869a8c7fbe8a97ff23e1e29a755c22a6f2
     .config/opencode/skills/nushell/SKILL.md: sha256:ac37c43a550059697159ff6b1d2c4c6ac04fc85a7a11b25827745ec42c4fa517
     .config/opencode/skills/nushell/references/advanced.md: sha256:9b7feb587cf4e124653a85a11b7829eaf975b8ccaa2de7399fcc489a913aa6ff
     .config/opencode/skills/nushell/references/bash-equivalents.md: sha256:90af0a6769182eea9c1b24a0c0605b1462749726a1432af5025ec2dbbc33ad95
@@ -434,23 +504,74 @@ dependencies:
     .config/opencode/skills/nushell/references/data-analysis.md: sha256:50e1fd9fc366ceb7cad11d78ef448b095d304a6d8e99f751daa969eab4d1236b
     .config/opencode/skills/nushell/references/http-transport.md: sha256:080ad01ee92b9e28c76be0f2d358a9deef9d84a2dd4e73ca44eb1af0373a2b1e
     .config/opencode/skills/nushell/references/types-and-syntax.md: sha256:c24386f664b9c525457ab2265a1510af286b8abbaa05476fcb84cff8584f8f13
-  content_hash: sha256:df971e64472902f16ee8dece14c48aba34d206162c3318de07e2282c4b180b31
+  content_hash: sha256:dec05bb598c683b4ba03d5feed487e9c435327ef6e92961bb04c06e50b2663ba
+  carried_licenses:
+  - path: skills/nushell/LICENSE
+    source: LICENSE
+    hash: sha256:e340adb656c377e1f74a135f8659a1869a8c7fbe8a97ff23e1e29a755c22a6f2
 - repo_url: vercel-labs/agent-browser
-  name: agent-browser
+  name: 7806f76343b67d4b
   host: github.com
-  resolved_commit: 0a923358ea989d7602f0d06507ad3447c62ffe9b
-  resolved_ref: 0a923358ea989d7602f0d06507ad3447c62ffe9b
-  version: 0a92335
+  resolved_commit: f0a98351ec920bd826b22c98dacf8414f04b9832
+  resolved_ref: f0a98351ec920bd826b22c98dacf8414f04b9832
+  version: f0a9835
   package_type: marketplace_plugin
   deployed_files:
   - .agents/skills/agent-browser
+  - .agents/skills/agent-browser/LICENSE
   - .agents/skills/agent-browser/SKILL.md
   - .config/opencode/skills/agent-browser
+  - .config/opencode/skills/agent-browser/LICENSE
   - .config/opencode/skills/agent-browser/SKILL.md
   deployed_file_hashes:
+    .agents/skills/agent-browser/LICENSE: sha256:014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff
     .agents/skills/agent-browser/SKILL.md: sha256:7d46deeb0101e84f8d70fd2e5cd18e3b6017edfb973607ff23e95e22c92ce73e
+    .config/opencode/skills/agent-browser/LICENSE: sha256:014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff
     .config/opencode/skills/agent-browser/SKILL.md: sha256:7d46deeb0101e84f8d70fd2e5cd18e3b6017edfb973607ff23e95e22c92ce73e
-  content_hash: sha256:06dab1bb0f628ac98414c95081aa03020f9e7d1d372c076bacd267dbd1266b78
+  content_hash: sha256:2a5f0c2ed2c877df9348c2af41dd324747d8cb8bc927c2953e34bb8de6ee92cd
+  carried_licenses:
+  - path: .agents/skills/technical-writer/LICENSE
+    source: LICENSE
+    hash: sha256:014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff
+  - path: .apm/skills/agent-browser/LICENSE
+    source: LICENSE
+    hash: sha256:014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff
+  - path: .claude/skills/technical-writer/LICENSE
+    source: LICENSE
+    hash: sha256:014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff
+  - path: skill-data/agentcore/LICENSE
+    source: LICENSE
+    hash: sha256:014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff
+  - path: skill-data/core/LICENSE
+    source: LICENSE
+    hash: sha256:014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff
+  - path: skill-data/derive-client/LICENSE
+    source: LICENSE
+    hash: sha256:014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff
+  - path: skill-data/dogfood/LICENSE
+    source: LICENSE
+    hash: sha256:014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff
+  - path: skill-data/electron/LICENSE
+    source: LICENSE
+    hash: sha256:014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff
+  - path: skill-data/modern-web-guidance/LICENSE
+    source: LICENSE
+    hash: sha256:014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff
+  - path: skill-data/slack/LICENSE
+    source: LICENSE
+    hash: sha256:014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff
+  - path: skill-data/vercel-sandbox/LICENSE
+    source: LICENSE
+    hash: sha256:014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff
+  - path: skill-data/vercel/LICENSE
+    source: LICENSE
+    hash: sha256:014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff
+  - path: skill-data/webmcp-gen/LICENSE
+    source: LICENSE
+    hash: sha256:014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff
+  - path: skills/agent-browser/LICENSE
+    source: LICENSE
+    hash: sha256:014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff
 - repo_url: yusukebe/ax
   name: ax
   host: github.com
@@ -460,28 +581,45 @@ dependencies:
   package_type: skill_bundle
   deployed_files:
   - .agents/skills/ax
+  - .agents/skills/ax/LICENSE
   - .agents/skills/ax/SKILL.md
   - .config/opencode/skills/ax
+  - .config/opencode/skills/ax/LICENSE
   - .config/opencode/skills/ax/SKILL.md
   deployed_file_hashes:
+    .agents/skills/ax/LICENSE: sha256:5cddf05ab7955c91818508831a233df4df502bd9fcdd1d8c9c01f53bba095d4b
     .agents/skills/ax/SKILL.md: sha256:4acbbc5574e36a21c27fbc3099cc40638e074e7cada674e00d23698cef34d37c
+    .config/opencode/skills/ax/LICENSE: sha256:5cddf05ab7955c91818508831a233df4df502bd9fcdd1d8c9c01f53bba095d4b
     .config/opencode/skills/ax/SKILL.md: sha256:4acbbc5574e36a21c27fbc3099cc40638e074e7cada674e00d23698cef34d37c
-  content_hash: sha256:e36e00f99c4b146cb96191a3f8d247f3f5c1fec69bab63af25a7ce2a88281a0f
+  content_hash: sha256:8fdcaaaa8b70d882abc6737d347270891103d54a864613d7575b6bf76c6c0ab7
+  carried_licenses:
+  - path: skills/ax/LICENSE
+    source: LICENSE
+    hash: sha256:5cddf05ab7955c91818508831a233df4df502bd9fcdd1d8c9c01f53bba095d4b
 deployments:
 - kind: project-relative
   target: codex
   value: .agents/skills/agent-browser
   runtime: null
-  scope: project
+  scope: user
   owners:
   - vercel-labs/agent-browser
   active_owner: vercel-labs/agent-browser
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/agent-browser/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - vercel-labs/agent-browser
+  active_owner: vercel-labs/agent-browser
+  content_hash: sha256:014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff
+- kind: project-relative
+  target: codex
   value: .agents/skills/agent-browser/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - vercel-labs/agent-browser
   active_owner: vercel-labs/agent-browser
@@ -490,16 +628,25 @@ deployments:
   target: codex
   value: .agents/skills/ax
   runtime: null
-  scope: project
+  scope: user
   owners:
   - yusukebe/ax
   active_owner: yusukebe/ax
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/ax/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - yusukebe/ax
+  active_owner: yusukebe/ax
+  content_hash: sha256:5cddf05ab7955c91818508831a233df4df502bd9fcdd1d8c9c01f53bba095d4b
+- kind: project-relative
+  target: codex
   value: .agents/skills/ax/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - yusukebe/ax
   active_owner: yusukebe/ax
@@ -508,16 +655,25 @@ deployments:
   target: codex
   value: .agents/skills/d2-diagram
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/d2-diagram/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mizchi/explainer
+  active_owner: mizchi/explainer
+  content_hash: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
+- kind: project-relative
+  target: codex
   value: .agents/skills/d2-diagram/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -526,7 +682,7 @@ deployments:
   target: codex
   value: .agents/skills/d2-diagram/assets/d2-facts.mjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -535,7 +691,7 @@ deployments:
   target: codex
   value: .agents/skills/d2-diagram/assets/vlmkit-workspace.d2
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -544,7 +700,7 @@ deployments:
   target: codex
   value: .agents/skills/d2-diagram/assets/vlmkit-workspace.facts.json
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -553,7 +709,7 @@ deployments:
   target: codex
   value: .agents/skills/d2-diagram/assets/vlmkit-workspace.svg
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -562,7 +718,7 @@ deployments:
   target: codex
   value: .agents/skills/d2-diagram/assets/vlmkit-workspace.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -571,16 +727,25 @@ deployments:
   target: codex
   value: .agents/skills/d2-slides
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/d2-slides/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mizchi/explainer
+  active_owner: mizchi/explainer
+  content_hash: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
+- kind: project-relative
+  target: codex
   value: .agents/skills/d2-slides/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -589,7 +754,7 @@ deployments:
   target: codex
   value: .agents/skills/d2-slides/assets/build-deck.mjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -598,7 +763,7 @@ deployments:
   target: codex
   value: .agents/skills/d2-slides/assets/deck-review.mjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -607,7 +772,7 @@ deployments:
   target: codex
   value: .agents/skills/explainer
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -616,16 +781,25 @@ deployments:
   target: codex
   value: .agents/skills/explainer-book
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/explainer-book/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mizchi/explainer
+  active_owner: mizchi/explainer
+  content_hash: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
+- kind: project-relative
+  target: codex
   value: .agents/skills/explainer-book/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -634,7 +808,7 @@ deployments:
   target: codex
   value: .agents/skills/explainer-book/references/book-json.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -643,16 +817,25 @@ deployments:
   target: codex
   value: .agents/skills/explainer-book/scripts/verify-book.mjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
   content_hash: sha256:31e3f98750f0266f840486f792a67aa18f6c7b82b617884705aa809708307374
 - kind: project-relative
   target: codex
+  value: .agents/skills/explainer/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mizchi/explainer
+  active_owner: mizchi/explainer
+  content_hash: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
+- kind: project-relative
+  target: codex
   value: .agents/skills/explainer/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -661,7 +844,7 @@ deployments:
   target: codex
   value: .agents/skills/explainer/references/figures.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -670,7 +853,7 @@ deployments:
   target: codex
   value: .agents/skills/explainer/references/persona.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -679,7 +862,7 @@ deployments:
   target: codex
   value: .agents/skills/explainer/references/writing.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -688,7 +871,7 @@ deployments:
   target: codex
   value: .agents/skills/explainer/scripts/build-html.mjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -697,7 +880,7 @@ deployments:
   target: codex
   value: .agents/skills/explainer/scripts/figure-arrows.mjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -706,7 +889,7 @@ deployments:
   target: codex
   value: .agents/skills/explainer/scripts/figure-check.mjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -715,7 +898,7 @@ deployments:
   target: codex
   value: .agents/skills/explainer/scripts/figure-variants.mjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -724,7 +907,7 @@ deployments:
   target: codex
   value: .agents/skills/explainer/scripts/icons.mjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -733,7 +916,7 @@ deployments:
   target: codex
   value: .agents/skills/explainer/scripts/tlc-to-mermaid.mjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -742,7 +925,7 @@ deployments:
   target: codex
   value: .agents/skills/explainer/scripts/verify-doc.mjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -751,7 +934,7 @@ deployments:
   target: codex
   value: .agents/skills/first-reader
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -760,7 +943,7 @@ deployments:
   target: codex
   value: .agents/skills/first-reader/LICENSE
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -769,7 +952,7 @@ deployments:
   target: codex
   value: .agents/skills/first-reader/NOTICE
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -778,7 +961,7 @@ deployments:
   target: codex
   value: .agents/skills/first-reader/README.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -787,7 +970,7 @@ deployments:
   target: codex
   value: .agents/skills/first-reader/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -796,7 +979,7 @@ deployments:
   target: codex
   value: .agents/skills/first-reader/references/interview.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -805,7 +988,7 @@ deployments:
   target: codex
   value: .agents/skills/first-reader/references/personas.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -814,7 +997,7 @@ deployments:
   target: codex
   value: .agents/skills/first-reader/references/report.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -823,7 +1006,7 @@ deployments:
   target: codex
   value: .agents/skills/first-reader/references/room.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -832,7 +1015,7 @@ deployments:
   target: codex
   value: .agents/skills/first-reader/scripts/ask.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -841,7 +1024,7 @@ deployments:
   target: codex
   value: .agents/skills/first-reader/scripts/feed.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -850,7 +1033,7 @@ deployments:
   target: codex
   value: .agents/skills/first-reader/scripts/recall.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -859,7 +1042,7 @@ deployments:
   target: codex
   value: .agents/skills/first-reader/scripts/room.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -868,7 +1051,7 @@ deployments:
   target: codex
   value: .agents/skills/first-reader/scripts/room_template.html
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -877,7 +1060,7 @@ deployments:
   target: codex
   value: .agents/skills/first-reader/scripts/signals.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -886,7 +1069,7 @@ deployments:
   target: codex
   value: .agents/skills/first-reader/scripts/skim.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -895,16 +1078,25 @@ deployments:
   target: codex
   value: .agents/skills/nushell
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nushell/nu_scripts
   active_owner: nushell/nu_scripts
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/nushell/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - nushell/nu_scripts
+  active_owner: nushell/nu_scripts
+  content_hash: sha256:e340adb656c377e1f74a135f8659a1869a8c7fbe8a97ff23e1e29a755c22a6f2
+- kind: project-relative
+  target: codex
   value: .agents/skills/nushell/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nushell/nu_scripts
   active_owner: nushell/nu_scripts
@@ -913,7 +1105,7 @@ deployments:
   target: codex
   value: .agents/skills/nushell/references/advanced.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nushell/nu_scripts
   active_owner: nushell/nu_scripts
@@ -922,7 +1114,7 @@ deployments:
   target: codex
   value: .agents/skills/nushell/references/bash-equivalents.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nushell/nu_scripts
   active_owner: nushell/nu_scripts
@@ -931,7 +1123,7 @@ deployments:
   target: codex
   value: .agents/skills/nushell/references/commands.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nushell/nu_scripts
   active_owner: nushell/nu_scripts
@@ -940,7 +1132,7 @@ deployments:
   target: codex
   value: .agents/skills/nushell/references/data-analysis.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nushell/nu_scripts
   active_owner: nushell/nu_scripts
@@ -949,7 +1141,7 @@ deployments:
   target: codex
   value: .agents/skills/nushell/references/http-transport.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nushell/nu_scripts
   active_owner: nushell/nu_scripts
@@ -958,7 +1150,7 @@ deployments:
   target: codex
   value: .agents/skills/nushell/references/types-and-syntax.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nushell/nu_scripts
   active_owner: nushell/nu_scripts
@@ -967,7 +1159,7 @@ deployments:
   target: codex
   value: .agents/skills/waza
   runtime: null
-  scope: project
+  scope: user
   owners:
   - microsoft/waza/skills/waza
   active_owner: microsoft/waza/skills/waza
@@ -976,16 +1168,25 @@ deployments:
   target: codex
   value: .agents/skills/waza-interactive
   runtime: null
-  scope: project
+  scope: user
   owners:
   - microsoft/waza/skills/waza-interactive
   active_owner: microsoft/waza/skills/waza-interactive
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/waza-interactive/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - microsoft/waza/skills/waza-interactive
+  active_owner: microsoft/waza/skills/waza-interactive
+  content_hash: sha256:7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
+- kind: project-relative
+  target: codex
   value: .agents/skills/waza-interactive/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - microsoft/waza/skills/waza-interactive
   active_owner: microsoft/waza/skills/waza-interactive
@@ -994,16 +1195,25 @@ deployments:
   target: codex
   value: .agents/skills/waza-interactive/tests/eval.yaml
   runtime: null
-  scope: project
+  scope: user
   owners:
   - microsoft/waza/skills/waza-interactive
   active_owner: microsoft/waza/skills/waza-interactive
   content_hash: sha256:fdb84af4a57da4ad360f1bbf35d34b7ae786586f3c73f8abff2a5ff63ced8e00
 - kind: project-relative
   target: codex
+  value: .agents/skills/waza/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - microsoft/waza/skills/waza
+  active_owner: microsoft/waza/skills/waza
+  content_hash: sha256:7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
+- kind: project-relative
+  target: codex
   value: .agents/skills/waza/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - microsoft/waza/skills/waza
   active_owner: microsoft/waza/skills/waza
@@ -1012,7 +1222,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1021,7 +1231,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/LICENSE
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1030,16 +1240,16 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
-  content_hash: sha256:ba1d3b97c8be72197657aed989f72e470cbd51e2165003a402770ba341ede44b
+  content_hash: sha256:e12341e6a5ca956be2589cfcd5fa5675913add02ddd168c5d5cd04f0b22fb709
 - kind: project-relative
   target: codex
   value: .agents/skills/yomiyasu/UNICODE-LICENSE.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1048,7 +1258,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/assets/algo-artis.png
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1057,7 +1267,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/audience.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1066,7 +1276,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/calques.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1075,7 +1285,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/doc-types/article.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1084,7 +1294,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/doc-types/essay.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1093,7 +1303,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/doc-types/formal.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1102,7 +1312,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/doc-types/incident.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1111,7 +1321,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/doc-types/mail.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1120,7 +1330,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/doc-types/manual.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1129,7 +1339,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/doc-types/minutes.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1138,7 +1348,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/doc-types/paper.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1147,7 +1357,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/doc-types/pr.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1156,7 +1366,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/doc-types/promo.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1165,7 +1375,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/doc-types/proposal.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1174,7 +1384,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/doc-types/script.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1183,7 +1393,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/doc-types/slides.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1192,7 +1402,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/domains/business.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1201,7 +1411,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/domains/essay.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1210,7 +1420,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/domains/tech.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1219,7 +1429,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/fact-recovery-details.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1228,7 +1438,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/fact-recovery.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1237,7 +1447,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/gemini-syntax.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1246,7 +1456,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/lists/fact-gaps.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1255,7 +1465,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/lists/feelings.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1264,7 +1474,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/lists/hedges.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1273,7 +1483,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/lists/intensifiers.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1282,7 +1492,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/lists/katakana-terms.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1291,7 +1501,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/lists/nominalization.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1300,7 +1510,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/lists/renyo-nouns.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1309,7 +1519,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/lists/thin-evaluation.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1318,7 +1528,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/persona.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1327,7 +1537,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/rephrase-test.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1336,7 +1546,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/review-points.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1345,7 +1555,7 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/references/slop-catalog.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1354,61 +1564,70 @@ deployments:
   target: codex
   value: .agents/skills/yomiyasu/scripts/markdown_visibility.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
-  content_hash: sha256:075cc96b57c92f22524a99a5a86029dd6f92929779a35a88506785aff0a60405
+  content_hash: sha256:94d64b9e09386842b750944f6eb553ca0a0034cbc96be992a576d00ff985e27f
 - kind: project-relative
   target: codex
   value: .agents/skills/yomiyasu/scripts/yomiyasu_check.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
-  content_hash: sha256:adea9fe223c4f022d23ed523016f21763239bc9db351430520b376cb645347ce
+  content_hash: sha256:49b5a3492a6d1ac98085e8e34a5a0df6b813b9109159fe145004e7baee135844
 - kind: project-relative
   target: codex
   value: .agents/skills/yomiyasu/scripts/yomiyasu_diff.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
-  content_hash: sha256:3f837c1022d8c3697240276158a0999ec8637c159772e9e1a879b6ce94028d19
+  content_hash: sha256:275625a234f8b00b7dfcddb5084dd1a629a0d0213df02c348420987fd3c54ab1
 - kind: project-relative
   target: codex
   value: .agents/skills/yomiyasu/scripts/yomiyasu_hook.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
-  content_hash: sha256:c5cf0a3ce95038f87196cbb860f48e68cdf5a86693d529a73239fb42fbf59a7f
+  content_hash: sha256:9ae600e4f04db0435c39830f65752f727e2db31918a2eaa005129015f0d9b854
 - kind: project-relative
   target: codex
   value: .agents/skills/yomiyasu/scripts/yomiyasu_lint.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
-  content_hash: sha256:02b2c69969dcc7cb6e368f19ff617a8603b50b0a387d9ebc96796d4def5ecec9
+  content_hash: sha256:d536a6d2256c559e60ab4ca237eb9f6ac34f277e5b5c284bd5640b9c39171b53
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/agent-browser
   runtime: null
-  scope: project
+  scope: user
   owners:
   - vercel-labs/agent-browser
   active_owner: vercel-labs/agent-browser
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/agent-browser/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - vercel-labs/agent-browser
+  active_owner: vercel-labs/agent-browser
+  content_hash: sha256:014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/agent-browser/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - vercel-labs/agent-browser
   active_owner: vercel-labs/agent-browser
@@ -1417,16 +1636,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/ax
   runtime: null
-  scope: project
+  scope: user
   owners:
   - yusukebe/ax
   active_owner: yusukebe/ax
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/ax/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - yusukebe/ax
+  active_owner: yusukebe/ax
+  content_hash: sha256:5cddf05ab7955c91818508831a233df4df502bd9fcdd1d8c9c01f53bba095d4b
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/ax/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - yusukebe/ax
   active_owner: yusukebe/ax
@@ -1435,16 +1663,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/d2-diagram
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/d2-diagram/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mizchi/explainer
+  active_owner: mizchi/explainer
+  content_hash: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/d2-diagram/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1453,7 +1690,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/d2-diagram/assets/d2-facts.mjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1462,7 +1699,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/d2-diagram/assets/vlmkit-workspace.d2
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1471,7 +1708,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/d2-diagram/assets/vlmkit-workspace.facts.json
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1480,7 +1717,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/d2-diagram/assets/vlmkit-workspace.svg
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1489,7 +1726,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/d2-diagram/assets/vlmkit-workspace.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1498,16 +1735,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/d2-slides
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/d2-slides/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mizchi/explainer
+  active_owner: mizchi/explainer
+  content_hash: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/d2-slides/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1516,7 +1762,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/d2-slides/assets/build-deck.mjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1525,7 +1771,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/d2-slides/assets/deck-review.mjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1534,7 +1780,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/explainer
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1543,16 +1789,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/explainer-book
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/explainer-book/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mizchi/explainer
+  active_owner: mizchi/explainer
+  content_hash: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/explainer-book/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1561,7 +1816,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/explainer-book/references/book-json.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1570,16 +1825,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/explainer-book/scripts/verify-book.mjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
   content_hash: sha256:31e3f98750f0266f840486f792a67aa18f6c7b82b617884705aa809708307374
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/explainer/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mizchi/explainer
+  active_owner: mizchi/explainer
+  content_hash: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/explainer/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1588,7 +1852,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/explainer/references/figures.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1597,7 +1861,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/explainer/references/persona.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1606,7 +1870,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/explainer/references/writing.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1615,7 +1879,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/explainer/scripts/build-html.mjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1624,7 +1888,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/explainer/scripts/figure-arrows.mjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1633,7 +1897,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/explainer/scripts/figure-check.mjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1642,7 +1906,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/explainer/scripts/figure-variants.mjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1651,7 +1915,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/explainer/scripts/icons.mjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1660,7 +1924,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/explainer/scripts/tlc-to-mermaid.mjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1669,7 +1933,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/explainer/scripts/verify-doc.mjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1678,7 +1942,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/first-reader
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1687,7 +1951,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/first-reader/LICENSE
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1696,7 +1960,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/first-reader/NOTICE
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1705,7 +1969,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/first-reader/README.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1714,7 +1978,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/first-reader/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1723,7 +1987,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/first-reader/references/interview.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1732,7 +1996,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/first-reader/references/personas.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1741,7 +2005,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/first-reader/references/report.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1750,7 +2014,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/first-reader/references/room.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1759,7 +2023,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/first-reader/scripts/ask.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1768,7 +2032,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/first-reader/scripts/feed.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1777,7 +2041,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/first-reader/scripts/recall.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1786,7 +2050,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/first-reader/scripts/room.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1795,7 +2059,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/first-reader/scripts/room_template.html
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1804,7 +2068,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/first-reader/scripts/signals.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1813,7 +2077,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/first-reader/scripts/skim.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
@@ -1822,16 +2086,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/nushell
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nushell/nu_scripts
   active_owner: nushell/nu_scripts
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/nushell/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - nushell/nu_scripts
+  active_owner: nushell/nu_scripts
+  content_hash: sha256:e340adb656c377e1f74a135f8659a1869a8c7fbe8a97ff23e1e29a755c22a6f2
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/nushell/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nushell/nu_scripts
   active_owner: nushell/nu_scripts
@@ -1840,7 +2113,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/nushell/references/advanced.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nushell/nu_scripts
   active_owner: nushell/nu_scripts
@@ -1849,7 +2122,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/nushell/references/bash-equivalents.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nushell/nu_scripts
   active_owner: nushell/nu_scripts
@@ -1858,7 +2131,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/nushell/references/commands.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nushell/nu_scripts
   active_owner: nushell/nu_scripts
@@ -1867,7 +2140,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/nushell/references/data-analysis.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nushell/nu_scripts
   active_owner: nushell/nu_scripts
@@ -1876,7 +2149,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/nushell/references/http-transport.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nushell/nu_scripts
   active_owner: nushell/nu_scripts
@@ -1885,7 +2158,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/nushell/references/types-and-syntax.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nushell/nu_scripts
   active_owner: nushell/nu_scripts
@@ -1894,7 +2167,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/waza
   runtime: null
-  scope: project
+  scope: user
   owners:
   - microsoft/waza/skills/waza
   active_owner: microsoft/waza/skills/waza
@@ -1903,16 +2176,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/waza-interactive
   runtime: null
-  scope: project
+  scope: user
   owners:
   - microsoft/waza/skills/waza-interactive
   active_owner: microsoft/waza/skills/waza-interactive
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/waza-interactive/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - microsoft/waza/skills/waza-interactive
+  active_owner: microsoft/waza/skills/waza-interactive
+  content_hash: sha256:7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/waza-interactive/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - microsoft/waza/skills/waza-interactive
   active_owner: microsoft/waza/skills/waza-interactive
@@ -1921,16 +2203,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/waza-interactive/tests/eval.yaml
   runtime: null
-  scope: project
+  scope: user
   owners:
   - microsoft/waza/skills/waza-interactive
   active_owner: microsoft/waza/skills/waza-interactive
   content_hash: sha256:fdb84af4a57da4ad360f1bbf35d34b7ae786586f3c73f8abff2a5ff63ced8e00
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/waza/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - microsoft/waza/skills/waza
+  active_owner: microsoft/waza/skills/waza
+  content_hash: sha256:7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/waza/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - microsoft/waza/skills/waza
   active_owner: microsoft/waza/skills/waza
@@ -1939,7 +2230,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1948,7 +2239,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/LICENSE
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1957,16 +2248,16 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
-  content_hash: sha256:ba1d3b97c8be72197657aed989f72e470cbd51e2165003a402770ba341ede44b
+  content_hash: sha256:e12341e6a5ca956be2589cfcd5fa5675913add02ddd168c5d5cd04f0b22fb709
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/yomiyasu/UNICODE-LICENSE.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1975,7 +2266,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/assets/algo-artis.png
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1984,7 +2275,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/audience.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -1993,7 +2284,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/calques.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2002,7 +2293,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/doc-types/article.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2011,7 +2302,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/doc-types/essay.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2020,7 +2311,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/doc-types/formal.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2029,7 +2320,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/doc-types/incident.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2038,7 +2329,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/doc-types/mail.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2047,7 +2338,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/doc-types/manual.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2056,7 +2347,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/doc-types/minutes.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2065,7 +2356,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/doc-types/paper.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2074,7 +2365,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/doc-types/pr.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2083,7 +2374,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/doc-types/promo.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2092,7 +2383,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/doc-types/proposal.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2101,7 +2392,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/doc-types/script.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2110,7 +2401,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/doc-types/slides.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2119,7 +2410,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/domains/business.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2128,7 +2419,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/domains/essay.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2137,7 +2428,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/domains/tech.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2146,7 +2437,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/fact-recovery-details.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2155,7 +2446,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/fact-recovery.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2164,7 +2455,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/gemini-syntax.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2173,7 +2464,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/lists/fact-gaps.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2182,7 +2473,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/lists/feelings.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2191,7 +2482,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/lists/hedges.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2200,7 +2491,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/lists/intensifiers.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2209,7 +2500,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/lists/katakana-terms.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2218,7 +2509,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/lists/nominalization.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2227,7 +2518,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/lists/renyo-nouns.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2236,7 +2527,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/lists/thin-evaluation.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2245,7 +2536,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/persona.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2254,7 +2545,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/rephrase-test.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2263,7 +2554,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/review-points.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2272,7 +2563,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/references/slop-catalog.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
@@ -2281,44 +2572,44 @@ deployments:
   target: opencode
   value: .config/opencode/skills/yomiyasu/scripts/markdown_visibility.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
-  content_hash: sha256:075cc96b57c92f22524a99a5a86029dd6f92929779a35a88506785aff0a60405
+  content_hash: sha256:94d64b9e09386842b750944f6eb553ca0a0034cbc96be992a576d00ff985e27f
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/yomiyasu/scripts/yomiyasu_check.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
-  content_hash: sha256:adea9fe223c4f022d23ed523016f21763239bc9db351430520b376cb645347ce
+  content_hash: sha256:49b5a3492a6d1ac98085e8e34a5a0df6b813b9109159fe145004e7baee135844
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/yomiyasu/scripts/yomiyasu_diff.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
-  content_hash: sha256:3f837c1022d8c3697240276158a0999ec8637c159772e9e1a879b6ce94028d19
+  content_hash: sha256:275625a234f8b00b7dfcddb5084dd1a629a0d0213df02c348420987fd3c54ab1
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/yomiyasu/scripts/yomiyasu_hook.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
-  content_hash: sha256:c5cf0a3ce95038f87196cbb860f48e68cdf5a86693d529a73239fb42fbf59a7f
+  content_hash: sha256:9ae600e4f04db0435c39830f65752f727e2db31918a2eaa005129015f0d9b854
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/yomiyasu/scripts/yomiyasu_lint.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
-  content_hash: sha256:02b2c69969dcc7cb6e368f19ff617a8603b50b0a387d9ebc96796d4def5ecec9
+  content_hash: sha256:d536a6d2256c559e60ab4ca237eb9f6ac34f277e5b5c284bd5640b9c39171b53

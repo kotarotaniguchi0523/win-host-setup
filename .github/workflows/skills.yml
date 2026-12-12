@@ -7,6 +7,9 @@ on:
     paths:
       - 'skills/**'
       - 'tools/ci/install-apm.ps1'
+      - 'mise/mise.toml'
+      - 'mise/mise.lock'
+      - '.github/actions/mise-setup/**'
       - 'tools/ci/skills-verify.ps1'
       - 'tools/lib/common.ps1'
       - '.github/workflows/skills.yml'
@@ -14,9 +17,14 @@ on:
     paths:
       - 'skills/**'
       - 'tools/ci/install-apm.ps1'
+      - 'mise/mise.toml'
+      - 'mise/mise.lock'
+      - '.github/actions/mise-setup/**'
       - 'tools/ci/skills-verify.ps1'
       - 'tools/lib/common.ps1'
       - '.github/workflows/skills.yml'
+  schedule:
+    - cron: '37 19 * * *' # daily 04:37 JST
   workflow_dispatch:
 # Permissions are granted per job (the workflow itself only reads).
 permissions: {}
@@ -36,6 +44,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: ./.github/actions/mise-setup
+        with:
+          install: false
       - name: APM を導入
         shell: pwsh
         run: ./tools/ci/install-apm.ps1
