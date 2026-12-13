@@ -464,8 +464,8 @@ dependencies:
 - repo_url: nushell/nu_scripts
   name: nu_scripts
   host: github.com
-  resolved_commit: 9bd0c65b9eee45ee748bfba00b2ac50c2fb62c10
-  resolved_ref: 9bd0c65b9eee45ee748bfba00b2ac50c2fb62c10
+  resolved_commit: 2a068d1e16640b2ff616192e969f0908861537e6
+  resolved_ref: 2a068d1e16640b2ff616192e969f0908861537e6
   version: unknown
   package_type: skill_bundle
   deployed_files:
@@ -504,7 +504,7 @@ dependencies:
     .config/opencode/skills/nushell/references/data-analysis.md: sha256:50e1fd9fc366ceb7cad11d78ef448b095d304a6d8e99f751daa969eab4d1236b
     .config/opencode/skills/nushell/references/http-transport.md: sha256:080ad01ee92b9e28c76be0f2d358a9deef9d84a2dd4e73ca44eb1af0373a2b1e
     .config/opencode/skills/nushell/references/types-and-syntax.md: sha256:c24386f664b9c525457ab2265a1510af286b8abbaa05476fcb84cff8584f8f13
-  content_hash: sha256:dec05bb598c683b4ba03d5feed487e9c435327ef6e92961bb04c06e50b2663ba
+  content_hash: sha256:3f093ae9aead11dafe7fb3a3bace26724c51a7183c68bfa4ea125890afb82981
   carried_licenses:
   - path: skills/nushell/LICENSE
     source: LICENSE
