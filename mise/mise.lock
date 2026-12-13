@@ -841,10 +841,10 @@ backend = "npm:t3"
 specifiers = ["0.1.13"]
 
 [[tools."npm:textlint"]]
-version = "15.8.0"
-aube = { path = "locks/npm-textlint/15.8.0", digest = "sha256:b4ce4fd9a0bebc681fa6b3bb97eba2e1216fa2e1ef1d57e51ff28370a328c35c" }
+version = "16.1.4"
+aube = { path = "locks/npm-textlint/16.1.4", digest = "sha256:7413c721b44e0bb52b5f40adcda7e8e309698caf32e4944aa691e3307d9f29c9" }
 backend = "npm:textlint"
-specifiers = ["15.8.0"]
+specifiers = ["16.1.4"]
 
 [[tools.nushell]]
 version = "0.117.0"
