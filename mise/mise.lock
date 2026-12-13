@@ -379,59 +379,59 @@ url_api = "https://api.github.com/repos/cli/cli/releases/assets/793445150"
 provenance = "github-attestations"
 
 [[tools."github:h4ckf0r0day/obscura"]]
-version = "0.2.7"
+version = "0.2.9"
 backend = "github:h4ckf0r0day/obscura"
-specifiers = ["v0.2.7"]
+specifiers = ["v0.2.9"]
 
 [tools."github:h4ckf0r0day/obscura"."platforms.linux-arm64"]
-checksum = "sha256:4ee0aeeb38fa8bb2cb004ba104abe1c79f1bdfd02f51672c694e8234a5ae0e5c"
+checksum = "sha256:ef709abd0ebe8f1c777c8bf6b143420a9469a4982e3426f3eb626adcf029a527"
 checksum_source = "mise-versions"
-url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.7/obscura-aarch64-linux.tar.gz"
-url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/745457003"
+url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.9/obscura-aarch64-linux.tar.gz"
+url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/860465721"
 
 [tools."github:h4ckf0r0day/obscura"."platforms.linux-arm64-musl"]
-checksum = "sha256:4ee0aeeb38fa8bb2cb004ba104abe1c79f1bdfd02f51672c694e8234a5ae0e5c"
+checksum = "sha256:ef709abd0ebe8f1c777c8bf6b143420a9469a4982e3426f3eb626adcf029a527"
 checksum_source = "mise-versions"
-url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.7/obscura-aarch64-linux.tar.gz"
-url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/745457003"
+url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.9/obscura-aarch64-linux.tar.gz"
+url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/860465721"
 
 [tools."github:h4ckf0r0day/obscura"."platforms.linux-x64"]
-checksum = "sha256:11b53d27cd743e00e196e216920e7f3f794cf378e3f1792b8d25d3beabaf9cad"
+checksum = "sha256:c96b3997f6a9993b113d3f680d4c0799583dace51bc6329803b34d9ec9c71b25"
 checksum_source = "mise-versions"
-url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.7/obscura-x86_64-linux.tar.gz"
-url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/745456994"
+url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.9/obscura-x86_64-linux.tar.gz"
+url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/860465734"
 
 [tools."github:h4ckf0r0day/obscura"."platforms.linux-x64-musl"]
-checksum = "sha256:11b53d27cd743e00e196e216920e7f3f794cf378e3f1792b8d25d3beabaf9cad"
+checksum = "sha256:c96b3997f6a9993b113d3f680d4c0799583dace51bc6329803b34d9ec9c71b25"
 checksum_source = "mise-versions"
-url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.7/obscura-x86_64-linux.tar.gz"
-url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/745456994"
+url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.9/obscura-x86_64-linux.tar.gz"
+url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/860465734"
 
 [tools."github:h4ckf0r0day/obscura"."platforms.macos-arm64"]
-checksum = "sha256:fc7e73f23058f18d6d5be983d83b24ba374d12167677657a307a9476c0f5a7c1"
+checksum = "sha256:4b3dbc9326c935954c6e7f7f119d5e0919b7e9c8647e713f415b87bd036813ca"
 checksum_source = "mise-versions"
-url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.7/obscura-aarch64-macos.tar.gz"
-url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/745456999"
+url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.9/obscura-aarch64-macos.tar.gz"
+url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/860465714"
 
 [tools."github:h4ckf0r0day/obscura"."platforms.macos-x64"]
-checksum = "sha256:c47383e5b5551e09d2055ee7bdcce788af409fb4394e39bdaf179734df18e829"
+checksum = "sha256:0d5a69b6a6cdecb3632df354962fe539f51640b8e0b8f79476a9134ceab817ef"
 checksum_source = "mise-versions"
-url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.7/obscura-x86_64-macos.tar.gz"
-url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/745456992"
+url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.9/obscura-x86_64-macos.tar.gz"
+url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/860465726"
 
 [[tools."github:h4ckf0r0day/obscura"]]
-version = "0.2.7"
+version = "0.2.9"
 backend = "github:h4ckf0r0day/obscura"
-specifiers = ["v0.2.7"]
+specifiers = ["v0.2.9"]
 
 [tools."github:h4ckf0r0day/obscura".options]
 asset_pattern = "obscura-x86_64-windows.zip"
 
 [tools."github:h4ckf0r0day/obscura"."platforms.windows-x64"]
-checksum = "sha256:be983b663552e11faf8c1e07696578bad622dbeb48afb9f59036032ca8e97fb3"
+checksum = "sha256:3f0b770e5eee4aa2f3de8c0fff871cab47f5ec3c315312f7659b420acc9554e9"
 checksum_source = "mise-versions"
-url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.7/obscura-x86_64-windows.zip"
-url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/745456995"
+url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.9/obscura-x86_64-windows.zip"
+url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/860465719"
 
 [[tools."github:init-co-jp/diff-tour"]]
 version = "0.7.0"
