@@ -9,7 +9,7 @@ gh                     = "2.106.0"
 doppler                = "3.77.1"
 # APM: 下の `github:microsoft/apm`（GitHub Releases の zip + sha256）で管理。CI も同じ宣言から入れる（tools/ci/install-apm.ps1）。
 "aqua:k1LoW/mo"        = "1.8.2"
-"github:microsoft/waza" = "v0.42.0"
+"github:microsoft/waza" = "v0.42.5"
 rtk                    = "v1.2.1"
 pnpm                   = "12.24.0"
 uv                     = "0.13.10"
