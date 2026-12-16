@@ -3,10 +3,10 @@
   "private": true,
   "aube": {
     "allowBuilds": {
-      "@opencode/cli": true
+      "agent-desktop": true
     }
   },
   "dependencies": {
-    "@opencode/cli": "2.4.2"
+    "agent-desktop": "1.4.1"
   }
 }
