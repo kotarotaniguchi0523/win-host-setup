@@ -582,6 +582,23 @@ url = "https://github.com/microsoft/waza/releases/download/v0.42.5/waza-windows-
 url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/865785430"
 provenance = "github-attestations"
 
+[[tools."github:yusukebe/ax"]]
+version = "0.1.25"
+backend = "github:yusukebe/ax"
+specifiers = ["v0.1.25"]
+
+[tools."github:yusukebe/ax"."platforms.linux-x64"]
+checksum = "sha256:6e72297182074038a202d94e1cca9d61e8908d8a4fd5206b3c25ab91957cae2f"
+checksum_source = "mise-versions"
+url = "https://github.com/yusukebe/ax/releases/download/v0.1.25/ax-linux-x64"
+url_api = "https://api.github.com/repos/yusukebe/ax/releases/assets/502198735"
+
+[tools."github:yusukebe/ax"."platforms.macos-arm64"]
+checksum = "sha256:94633f9d61c743cffcf51e5338289d974c21428efb70bd2995e6c6ec13e062c1"
+checksum_source = "mise-versions"
+url = "https://github.com/yusukebe/ax/releases/download/v0.1.25/ax-darwin-arm64"
+url_api = "https://api.github.com/repos/yusukebe/ax/releases/assets/502198739"
+
 [[tools.go]]
 version = "1.27.5"
 backend = "core:go"
@@ -1121,11 +1138,6 @@ checksum = "sha256:08671cb746e779c50dc530eec0114a7cd6cbbd1ea4f66c98dd9f0572f5f96
 checksum_source = "mise-versions"
 url = "https://github.com/rtk-ai/rtk/releases/download/v1.2.1/rtk-x86_64-pc-windows-msvc.zip"
 url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/768714242"
-
-[[tools."ubi:yusukebe/ax"]]
-version = "0.1.25"
-backend = "ubi:yusukebe/ax"
-specifiers = ["0.1.25"]
 
 [[tools.uv]]
 version = "0.13.15"
