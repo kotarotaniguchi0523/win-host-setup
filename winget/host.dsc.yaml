@@ -12,27 +12,27 @@ properties:
         # HTTP/2 で読み切れるようになり、`mise lock` が npm ツールの依存グラフ + digest を固定できる。
         # 2026.10.12 では "too_many_data_frames" で relock が失敗する。
         description: mise-en-place (jdx 公式)
-      settings: { id: jdx.mise, source: winget, version: '2026.11.14' }
+      settings: { id: jdx.mise, source: winget, version: '2026.12.10' }
 
     # --- Dev CLI (cannot be validated by mise / Windows-only) ---
     - resource: Microsoft.WinGet.DSC/WinGetPackage
       id: git
       directives:
         description: Git (The Git Development Community)
-      settings: { id: Git.Git, source: winget, version: '2.55.0.5' }
+      settings: { id: Git.Git, source: winget, version: '2.56.1.2' }
 
     # --- Foundation (must be kept) ---
     - resource: Microsoft.WinGet.DSC/WinGetPackage
       id: docker-desktop
       directives:
         description: Docker Desktop (Docker Inc.)
-      settings: { id: Docker.DockerDesktop, source: winget, version: '4.99.0' }
+      settings: { id: Docker.DockerDesktop, source: winget, version: '4.103.0' }
 
     - resource: Microsoft.WinGet.DSC/WinGetPackage
       id: docker-sbx
       directives:
         description: Docker Sandboxes / sbx (Docker Inc.) — sandboxes\ のデータは保持
-      settings: { id: Docker.sbx, source: winget, version: '0.54.1' }
+      settings: { id: Docker.sbx, source: winget, version: '0.57.0' }
 
     # --- Official Store packages (explicit msstore) ---
     # WSL: カーネルのセキュリティ修正が頻繁なため、Store 自動更新に任せる（AGENTS.md ①）。
@@ -68,7 +68,7 @@ properties:
       id: antigravity-cli
       directives:
         description: Google Antigravity CLI (`agy`, portable, Google LLC 署名・自己更新あり)
-      settings: { id: Google.AntigravityCLI, source: winget, version: '1.5.18' }
+      settings: { id: Google.AntigravityCLI, source: winget, version: '1.5.32' }
 
     # --- GUI apps (mise 対象外 / winget ピン対象外) ---
     # T3 Code desktop (`T3Tools.T3Code`) は自己更新のため、ここにはピンしない。
