@@ -26,7 +26,7 @@ dotenvx                = "2.38.2"
 # 実バイナリ（win32-x64 ほか）は同梱で postinstall が link するため allow_builds を許可する。
 "npm:agent-desktop"    = { version = "1.4.1", allow_builds = ["agent-desktop"] }
 nushell                = "0.117.0"
-"npm:agent-browser"    = "0.45.0"
+"npm:agent-browser"    = "0.45.1"
 "npm:openclaw"         = "2026.12.10"
 herdr                  = "v0.9.5"
 pi                     = "v1.7.0"
