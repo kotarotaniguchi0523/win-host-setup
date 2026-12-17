@@ -849,10 +849,10 @@ specifiers = ["2.5.1"]
 allow_builds = '["@opencode/cli"]'
 
 [[tools."npm:agent-browser"]]
-version = "0.45.0"
-aube = { path = "locks/npm-agent-browser/0.45.0", digest = "sha256:57d8e184ac8ee6ca389ea457c407664f9c43b630fbda156349844f802c778abc" }
+version = "0.45.1"
+aube = { path = "locks/npm-agent-browser/0.45.1", digest = "sha256:9abfff86600d1185c20bd9908b127a19179cbc61decc2d30f440079b920b45e5" }
 backend = "npm:agent-browser"
-specifiers = ["0.45.0"]
+specifiers = ["0.45.1"]
 
 [[tools."npm:agent-desktop"]]
 version = "1.4.1"
