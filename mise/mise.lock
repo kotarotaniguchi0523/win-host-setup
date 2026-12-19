@@ -97,51 +97,51 @@ url = "https://github.com/k1LoW/mo/releases/download/v1.8.2/mo_v1.8.2_windows_am
 url_api = "https://api.github.com/repos/k1LoW/mo/releases/assets/759443949"
 
 [[tools."aqua:microsoft/tgrep"]]
-version = "1.3.1"
+version = "1.3.2"
 backend = "aqua:microsoft/tgrep"
-specifiers = ["1.3.1"]
+specifiers = ["1.3.2"]
 
 [tools."aqua:microsoft/tgrep"."platforms.linux-arm64"]
-checksum = "sha256:944d3b40a2a9b906d78a5def9c01212b9329955336565501d21943933d7cf328"
+checksum = "sha256:f45aec4a9b4072e68f78aae5cddf0a8a779355e81487d89a66001b5bfcfcbf5f"
 checksum_source = "mise-versions"
-url = "https://github.com/microsoft/tgrep/releases/download/v1.3.1/tgrep-v1.3.1-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/microsoft/tgrep/releases/assets/881038778"
+url = "https://github.com/microsoft/tgrep/releases/download/v1.3.2/tgrep-v1.3.2-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/microsoft/tgrep/releases/assets/892648961"
 
 [tools."aqua:microsoft/tgrep"."platforms.linux-arm64-musl"]
-checksum = "sha256:944d3b40a2a9b906d78a5def9c01212b9329955336565501d21943933d7cf328"
+checksum = "sha256:f45aec4a9b4072e68f78aae5cddf0a8a779355e81487d89a66001b5bfcfcbf5f"
 checksum_source = "mise-versions"
-url = "https://github.com/microsoft/tgrep/releases/download/v1.3.1/tgrep-v1.3.1-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/microsoft/tgrep/releases/assets/881038778"
+url = "https://github.com/microsoft/tgrep/releases/download/v1.3.2/tgrep-v1.3.2-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/microsoft/tgrep/releases/assets/892648961"
 
 [tools."aqua:microsoft/tgrep"."platforms.linux-x64"]
-checksum = "sha256:c73c4447464d07b6a59c22cd4a1b4b5f6e586d456e5d6854ec2e09479fc01e49"
+checksum = "sha256:60fe3e1d7bfaff0f98507104174fb3adf422adef0644af67283c0b71cf5ad294"
 checksum_source = "mise-versions"
-url = "https://github.com/microsoft/tgrep/releases/download/v1.3.1/tgrep-v1.3.1-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/microsoft/tgrep/releases/assets/881038775"
+url = "https://github.com/microsoft/tgrep/releases/download/v1.3.2/tgrep-v1.3.2-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/microsoft/tgrep/releases/assets/892648959"
 
 [tools."aqua:microsoft/tgrep"."platforms.linux-x64-musl"]
-checksum = "sha256:c73c4447464d07b6a59c22cd4a1b4b5f6e586d456e5d6854ec2e09479fc01e49"
+checksum = "sha256:60fe3e1d7bfaff0f98507104174fb3adf422adef0644af67283c0b71cf5ad294"
 checksum_source = "mise-versions"
-url = "https://github.com/microsoft/tgrep/releases/download/v1.3.1/tgrep-v1.3.1-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/microsoft/tgrep/releases/assets/881038775"
+url = "https://github.com/microsoft/tgrep/releases/download/v1.3.2/tgrep-v1.3.2-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/microsoft/tgrep/releases/assets/892648959"
 
 [tools."aqua:microsoft/tgrep"."platforms.macos-arm64"]
-checksum = "sha256:4af719721dd3cb4727296b1db05dea87cb4685e2f9c9cd3eb161dd15c84e929b"
+checksum = "sha256:7bcd31c0f3763ec9bd9c03c4ed3db001f28b5889e111fc574753f60f59d9a22b"
 checksum_source = "mise-versions"
-url = "https://github.com/microsoft/tgrep/releases/download/v1.3.1/tgrep-v1.3.1-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/microsoft/tgrep/releases/assets/881038779"
+url = "https://github.com/microsoft/tgrep/releases/download/v1.3.2/tgrep-v1.3.2-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/microsoft/tgrep/releases/assets/892648963"
 
 [tools."aqua:microsoft/tgrep"."platforms.macos-x64"]
-checksum = "sha256:986ed637279fe80368b450e1786d7fb36f8009e650c9caf04ca35ab48b1aed21"
+checksum = "sha256:e3624b1512630ea61ef2a034ed990352c02dd9bfe041371db9065a79b96cac27"
 checksum_source = "mise-versions"
-url = "https://github.com/microsoft/tgrep/releases/download/v1.3.1/tgrep-v1.3.1-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/microsoft/tgrep/releases/assets/881038776"
+url = "https://github.com/microsoft/tgrep/releases/download/v1.3.2/tgrep-v1.3.2-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/microsoft/tgrep/releases/assets/892648958"
 
 [tools."aqua:microsoft/tgrep"."platforms.windows-x64"]
-checksum = "sha256:5832b12dec100b5fe33fe67374552da5a4f3be17340cbef79dddba262faa8289"
+checksum = "sha256:1df9f796a971272a714cb9737aa095e73b1d3c77b216a91cc9f9ec582c026c69"
 checksum_source = "mise-versions"
-url = "https://github.com/microsoft/tgrep/releases/download/v1.3.1/tgrep-v1.3.1-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/microsoft/tgrep/releases/assets/881270164"
+url = "https://github.com/microsoft/tgrep/releases/download/v1.3.2/tgrep-v1.3.2-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/microsoft/tgrep/releases/assets/893087032"
 
 [[tools."aqua:suzuki-shunsuke/ghtkn"]]
 version = "0.4.3"
