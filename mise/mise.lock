@@ -864,10 +864,10 @@ specifiers = ["1.4.1"]
 allow_builds = '["agent-desktop"]'
 
 [[tools."npm:ctx7"]]
-version = "0.13.3"
-aube = { path = "locks/npm-ctx7/0.13.3", digest = "sha256:ac8a7f8f2e8f486b0b66d0c529630ee4df6349282d3b4518743b44fa4ee4f784" }
+version = "0.13.5"
+aube = { path = "locks/npm-ctx7/0.13.5", digest = "sha256:bc59adbd7284527b279a57983a931b2aa318f7fbdbb11c4c9c368d9241321718" }
 backend = "npm:ctx7"
-specifiers = ["0.13.3"]
+specifiers = ["0.13.5"]
 
 [[tools."npm:openclaw"]]
 version = "2026.12.10"
