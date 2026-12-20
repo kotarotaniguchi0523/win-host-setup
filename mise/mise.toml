@@ -9,7 +9,7 @@ gh                     = "2.107.0"
 doppler                = "3.77.1"
 # APM: 下の `github:microsoft/apm`（GitHub Releases の zip + sha256）で管理。CI も同じ宣言から入れる（tools/ci/install-apm.ps1）。
 "aqua:k1LoW/mo"        = "1.8.2"
-"github:microsoft/waza" = "v0.42.5"
+"github:microsoft/waza" = "v0.42.6"
 rtk                    = "v1.2.1"
 pnpm                   = "12.29.0"
 uv                     = "0.13.15"
@@ -38,7 +38,7 @@ npm = "12.2.3"
 # build script を実行しないので、このツールだけ allow_builds で許可する（他は既定のまま）。
 # allow_builds は installer 非依存で、pnpm なら --allow-build=<pkg>、npm 11.16+ なら
 # --allow-scripts=<pkg>、組み込み aube なら aube.allowBuilds に変換される。
-"npm:@opencode/cli" = { version = "2.5.1", allow_builds = ["@opencode/cli"] }
+"npm:@opencode/cli" = { version = "2.6.3", allow_builds = ["@opencode/cli"] }
 "npm:@openai/codex" = "0.177.4"
 # T3 Code CLI（`t3` = ローカル server + Web UI）。npm は sha512 integrity + SLSA provenance、
 # 実バイナリは optionalDependencies（@t3code/t3-win32-x64）で postinstall 不要。
