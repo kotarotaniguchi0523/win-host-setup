@@ -16,7 +16,7 @@ Windows ホストの**グローバル導入**を宣言ファイルで管理し�
 
 | 層 | 対象 | 実体 |
 |---|---|---|
-| **mise** | CLI・ランタイム・npm ツール・obscura・sbt など | `mise/mise.toml` + `mise.lock` + `mise/locks/` |
+| **mise** | CLI・ランタイム・npm ツール・obscura・sbt・fastsh など | `mise/mise.toml` + `mise.lock` + `mise/locks/` |
 | **msstore** | PowerShell / WSL / Ubuntu | `winget/host.dsc.yaml`（`source: msstore`） |
 | **winget** | mise / Git / Microsoft OpenJDK 25 / Scala CLI / Docker Desktop / Docker sbx | `winget/host.dsc.yaml`（厳密 pin・自己更新 OFF） |
 | **例外** | T3 Code desktop | `exceptions.tsv`（`verify-host` が Authenticode 署名を確認） |

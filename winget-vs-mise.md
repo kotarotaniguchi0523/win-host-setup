@@ -1,10 +1,10 @@
 # winget vs mise 監査（mise 管理 全 28 ツール）
 
-> **現在の状態（2026-11-28 更新）**: この文書は **2026-10-15 時点の判定記録**です。現在の宣言は次が正:
+> **現在の状態（2026-12-21 更新）**: この文書は **2026-10-15 時点の判定記録**です。現在の宣言は次が正:
 >
 > - **msstore**: PowerShell / WSL / Ubuntu（実体が MSIX の Store 版）
 > - **winget pin**: mise / Git / Docker Desktop / Docker sbx（Docker は Store 掲載もあるが Win32 配布のため pin）
-> - **mise**: 上記以外の CLI・ランタイム・npm ツール・APM（`github:microsoft/apm`）・obscura など
+> - **mise**: 上記以外の CLI・ランタイム・npm ツール・APM（`github:microsoft/apm`）・obscura・fastsh（§12）など
 > - **例外**: T3 Code desktop（`exceptions.tsv`）
 > - **管理対象外**: curl（OS 標準 `System32\curl.exe`）/ fd / OpenSSL / Rust（2026-11-28 に削除）
 > - npm の installer は **aube**（lock に依存グラフ + digest、provenance 検証）
@@ -316,3 +316,44 @@ mise prune --yes                            # pypi:apm-cli を撤去
 - `tools/update-winget-dsc.ps1`（public 最新版）は表示言語に依存しない構造解析になっており、日本語環境のローカル dry-run で `Microsoft.OpenJDK.25` / `VirtusLab.ScalaCLI` が最新（update False）として認識されることを確認（2026-12-21）。
 - `validate.yml` の config ジョブ（`lint-config.py` / `lint-pins.py`）が `host.dsc.yaml` の厳密 pin・YAML 構文を検証。追加後ローカルで両スクリプトが通過（winget 7 件が厳密 pin / msstore 3 件除外、mise 全ツールが厳密 pin）。
 - mise の sbt は Renovate（mise manager）→ `relock.yml` が lock を更新する既存経路に乗る。
+
+---
+
+## 12. 追加分の判定（2026-12-21 追記）: fastsh
+
+### 12.1 `fastsh`（QwinkleTee/fastsh / Windows 専用の AI エージェント向けシェル・MCP サーバー）
+
+| 経路 | 調査結果（2026-12-21） |
+|---|---|
+| ① msstore | **なし**（上流 README に記載なし） |
+| ② mise | ✅ **`github:QwinkleTee/fastsh`**（GitHub Releases の `fastsh-windows-x86_64.exe`）。検証は **checksum (sha256) のみ**：lock に asset の sha256 を固定し、上流の `SHA256SUMS.txt` と同じ値で照合する。**Authenticode 署名・GitHub attestations・cosign は無い**（上流 README が「GitHub Actions でビルド、Authenticode 未署名」と明記） |
+| ③ winget | **確認できず**（上流 README は winget / Scoop / mise に触れていない。fastsh 自身は winget / Scoop の配置を見分けるコードを持つが、パッケージの存在は未確認） |
+| 公式手順 | GitHub Releases から exe を落として `Get-FileHash` で `SHA256SUMS.txt` と照合 → `install`。**mise の `github:` は同じ照合を lock で固定するだけなので、強さは公式手順と同じ**（弱いが、他に強い経路が無い） |
+
+**判定: ② mise 採用（checksum のみ・署名なしを承知のうえで記録的に採用）** ✅
+**宣言**: `"github:QwinkleTee/fastsh" = { version = "v1.6.0", os = ["windows"], platforms = { windows-x64 = { asset_pattern = "fastsh-windows-x86_64.exe" } } }`
+
+- **`os = ["windows"]`**: 上流は Windows の exe（x86_64 / arm64）しか配らない。Linux の CI（`mise-verify.ps1`）では導入をスキップし、`mise lock` も windows 向けだけを解決する。
+- **lock**: relock ワークフロー（`tools/ci/mise-verify.ps1 -Lock`）が生成する。ローカルで作るときも `mise lock --global`（既存 lock を消さない）。
+- **版**: v1.6.0（タグ 2026-12-19）。`minimum_release_age = "2d"` を満たす。以降は Renovate の `mise` manager が上げる。
+
+**守ること（ピンを効かせるため）**
+
+| 項目 | 方針 |
+|---|---|
+| **`fastsh update`** | **使わない**。自動では走らないが、叩くと exe をその場で差し替え、mise の版ディレクトリ名はそのまま中身だけ変わる（`mise-pins` では見えない）。止める設定は上流に無いので、`verify-host` の **`fastsh-binary`** が「実体の sha256 = `mise.lock` の windows-x64 checksum」を検査する。ずれたら `mise install --force github:QwinkleTee/fastsh` で戻す |
+| **`fastsh install`（エージェント連携）** | 既定では exe を **`%LOCALAPPDATA%\fastsh\fastsh.exe` へ複製**し、各 MCP クライアント設定はその複製を指す（＝mise 外の野良。`fastsh update` の対象にもなる）。**`--binary` で mise の shim を指す**ので複製は作られない（スタートメニューのショートカットも作られない）。`fastsh-binary` は複製の存在も検査する |
+| 適用の位置づけ | MCP クライアント設定（最大 23 個）・ルール・`PreToolUse` フックを書き換える**ホスト側の一回きりの操作**。`tools/apply.ps1` には入れない（宣言外のファイルを書き換えるため）。戻すときは `fastsh uninstall` |
+
+**ホストでの手順（一回だけ）**
+
+```powershell
+mise install                                   # tools/apply.ps1 経由でも可（lock の sha256 で照合）
+$fastsh = "$env:LOCALAPPDATA\mise\shims\fastsh.exe"
+& $fastsh install --binary $fastsh --with-rules --dry-run   # 書き換え先を確認
+& $fastsh install --binary $fastsh --with-rules             # フックが要らなければ --no-hooks
+& $fastsh doctor
+pwsh -File tools/verify-host.ps1                # fastsh-binary が ok になること
+```
+
+shim を指すので、Renovate → relock → `mise install` で版が上がっても `install` をやり直す必要はない。
