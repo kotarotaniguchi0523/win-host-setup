@@ -12,16 +12,16 @@ Windows ホストの**グローバル導入**を宣言ファイルで管理し�
 - 版は厳密に固定し、**`mise.lock` と `mise/locks/`（aube の依存グラフ）**で再現する。
 - 自己更新できるものは**自己更新を止め**、宣言だけを更新経路にする。止められないものだけ `exceptions.tsv` に例外登録（署名検証）。
 
-## 現在の構成（2026-11-28）
+## 現在の構成（2026-12-21）
 
 | 層 | 対象 | 実体 |
 |---|---|---|
-| **mise** | CLI・ランタイム・npm ツール・APM・obscura など | `mise/mise.toml` + `mise.lock` + `mise/locks/` |
+| **mise** | CLI・ランタイム・npm ツール・obscura・sbt など | `mise/mise.toml` + `mise.lock` + `mise/locks/` |
 | **msstore** | PowerShell / WSL / Ubuntu | `winget/host.dsc.yaml`（`source: msstore`） |
-| **winget** | mise / Git / Docker Desktop / Docker sbx | `winget/host.dsc.yaml`（厳密 pin・自己更新 OFF） |
+| **winget** | mise / Git / Microsoft OpenJDK 25 / Scala CLI / Docker Desktop / Docker sbx | `winget/host.dsc.yaml`（厳密 pin・自己更新 OFF） |
 | **例外** | T3 Code desktop | `exceptions.tsv`（`verify-host` が Authenticode 署名を確認） |
 
-備考: `curl` は **OS 標準（System32 / Microsoft 署名）** を使う。`Docker Desktop` は Store 掲載（`XP8CBJ40XLBWKX`）もあるが、配布物は Win32 インストーラー（MSIX ではない）ため winget pin 側で宣言している。
+備考: `curl` は **OS 標準（System32 / Microsoft 署名）** を使う。`Docker Desktop` は Store 掲載（`XP8CBJ40XLBWKX`）もあるが、配布物は Win32 インストーラー（MSIX ではない）ため winget pin 側で宣言している。Scala 系は **JDK = winget `Microsoft.OpenJDK.25`、Scala CLI = winget `VirtusLab.ScalaCLI`、sbt = mise `github:sbt/sbt`** で管理し、Scala 3.10.1 本体とライブラリ（cats-effect / fs2 / ScalaTest 等）はプロジェクト単位で Scala CLI / sbt が取得する（グローバルには置かない）。
 
 ## ファイル
 
