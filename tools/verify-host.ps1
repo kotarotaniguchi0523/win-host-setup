@@ -356,8 +356,31 @@ try {
             $fastshProblems += '%LOCALAPPDATA%\fastsh\fastsh.exe が存在（mise 外の複製）'
             $actions.Add('fastsh install --binary "%LOCALAPPDATA%\mise\shims\fastsh.exe" で設定先を mise に移してから %LOCALAPPDATA%\fastsh を削除')
         }
+        if ($fastshExe -and (Test-Path $fastshExe)) {
+            $fastshLocked = $false
+            try {
+                $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+                $fileRules = (Get-Acl -LiteralPath $fastshExe).GetAccessRules($true, $true, [System.Security.Principal.SecurityIdentifier])
+                $dirRules = (Get-Acl -LiteralPath (Split-Path $fastshExe -Parent)).GetAccessRules($true, $true, [System.Security.Principal.SecurityIdentifier])
+                $fileDeny = @($fileRules | Where-Object {
+                        $_.IdentityReference.Value -eq $sid -and
+                        $_.AccessControlType -eq [System.Security.AccessControl.AccessControlType]::Deny -and
+                        (($_.FileSystemRights -band [System.Security.AccessControl.FileSystemRights]::Delete) -ne 0)
+                    }).Count -gt 0
+                $dirDeny = @($dirRules | Where-Object {
+                        $_.IdentityReference.Value -eq $sid -and
+                        $_.AccessControlType -eq [System.Security.AccessControl.AccessControlType]::Deny -and
+                        (($_.FileSystemRights -band [System.Security.AccessControl.FileSystemRights]::DeleteSubdirectoriesAndFiles) -ne 0)
+                    }).Count -gt 0
+                $fastshLocked = $fileDeny -and $dirDeny
+            } catch {}
+            if (-not $fastshLocked) {
+                $fastshProblems += 'fastsh update で差し替え可能（Delete/Write ロックなし）'
+                $actions.Add('pwsh -File tools/fastsh-guard.ps1 -Lock で fastsh update を無効化')
+            }
+        }
         if ($fastshProblems.Count -eq 0) {
-            Add-Check 'fastsh-binary' 'ok' 'mise.lock と一致・複製なし'
+            Add-Check 'fastsh-binary' 'ok' 'mise.lock と一致・複製なし・update ロック済み'
         } else {
             $drift.fastshBinary = @($fastshProblems)
             Add-Check 'fastsh-binary' 'ng' ($fastshProblems -join ' / ')
