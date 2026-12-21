@@ -12,6 +12,7 @@
 #   skills-skillmd  : every deployed skill directory has SKILL.md with a frontmatter name
 #   winget-dsc      : winget configure test reports no drift
 #   self-update-apps: exceptions.tsv entries exist and are Authenticode-signed by the declared publisher
+#   fastsh-binary   : the mise-installed fastsh.exe still matches mise.lock (no `fastsh update`), no stray %LOCALAPPDATA%\fastsh copy
 #   git             : public is level with origin/main and no worktree is dirty
 #   apm             : apm doctor passes / stale dependencies are reported (unless -SkipNetwork)
 
@@ -320,6 +321,46 @@ try {
             $drift.selfUpdateGuards += $guard.env
             Add-Check $guard.name 'ng' ("{0} が未設定（自己更新が有効なまま = pin が効かない）" -f $guard.env)
             $actions.Add(("[Environment]::SetEnvironmentVariable('{0}','1','User') で自己更新を止める" -f $guard.env))
+        }
+    }
+
+    # --- 7.6 fastsh: lock と実体の一致 / mise 外の複製 ----------------------------
+    # `fastsh update` は exe をその場で差し替える（mise の版ディレクトリ名はそのまま）ため、
+    # mise-pins では検出できない。mise.lock の windows-x64 の sha256 と実体のハッシュを突き合わせる。
+    # 既定の `fastsh install` は %LOCALAPPDATA%\fastsh\fastsh.exe へ複製する（mise 外＝野良）ので、それも検出する。
+    # 手順は winget-vs-mise.md §12（`fastsh install --binary` で mise の shim を指す）。
+    $fastshTool = 'github:QwinkleTee/fastsh'
+    $fastshDeclared = (Get-ToolPins -Path (Join-Path $repo 'mise/mise.toml')).Contains($fastshTool)
+    if ($fastshDeclared) {
+        $fastshProblems = @()
+        $lockText = Get-Content (Join-Path $repo 'mise/mise.lock') -Raw -Encoding UTF8
+        $lockPattern = '(?m)^\[tools\."' + [regex]::Escape($fastshTool) + '"\."platforms\.windows-x64"\]\s*\r?\nchecksum = "sha256:([0-9a-fA-F]{64})"'
+        $lockMatch = [regex]::Match($lockText, $lockPattern)
+        $fastshExe = (& mise which fastsh 2>$null | Select-Object -First 1)
+        if (-not $lockMatch.Success) {
+            $fastshProblems += 'mise.lock に windows-x64 の checksum が無い'
+            $actions.Add('relock（tools/ci/mise-verify.ps1 -Lock）で fastsh の lock を作る')
+        } elseif (-not $fastshExe -or -not (Test-Path $fastshExe)) {
+            $fastshProblems += 'mise which fastsh が解決できない（未導入）'
+            $actions.Add('mise run update:mise')
+        } else {
+            $want = $lockMatch.Groups[1].Value.ToUpperInvariant()
+            $have = (Get-FileHash -Algorithm SHA256 -Path $fastshExe).Hash
+            if ($have -ne $want) {
+                $fastshProblems += 'exe が mise.lock の sha256 と不一致（fastsh update で差し替えられた可能性）'
+                $actions.Add('mise install --force github:QwinkleTee/fastsh で lock の版へ戻す（fastsh update は使わない）')
+            }
+        }
+        $strayFastsh = Join-Path $env:LOCALAPPDATA 'fastsh\fastsh.exe'
+        if (Test-Path $strayFastsh) {
+            $fastshProblems += '%LOCALAPPDATA%\fastsh\fastsh.exe が存在（mise 外の複製）'
+            $actions.Add('fastsh install --binary "%LOCALAPPDATA%\mise\shims\fastsh.exe" で設定先を mise に移してから %LOCALAPPDATA%\fastsh を削除')
+        }
+        if ($fastshProblems.Count -eq 0) {
+            Add-Check 'fastsh-binary' 'ok' 'mise.lock と一致・複製なし'
+        } else {
+            $drift.fastshBinary = @($fastshProblems)
+            Add-Check 'fastsh-binary' 'ng' ($fastshProblems -join ' / ')
         }
     }
 
