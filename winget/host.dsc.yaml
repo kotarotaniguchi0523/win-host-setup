@@ -12,7 +12,7 @@ properties:
         # HTTP/2 で読み切れるようになり、`mise lock` が npm ツールの依存グラフ + digest を固定できる。
         # 2026.10.12 では "too_many_data_frames" で relock が失敗する。
         description: mise-en-place (jdx 公式)
-      settings: { id: jdx.mise, source: winget, version: '2026.12.10' }
+      settings: { id: jdx.mise, source: winget, version: '2026.12.14' }
 
     # --- Dev CLI (cannot be validated by mise / Windows-only) ---
     - resource: Microsoft.WinGet.DSC/WinGetPackage
