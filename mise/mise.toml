@@ -27,7 +27,7 @@ dotenvx                = "2.38.2"
 # agent-desktop: Vercel Labs のデスクトップ操作 CLI。npm は sha512 integrity + SLSA provenance、
 # 実バイナリ（win32-x64 ほか）は同梱で postinstall が link するため allow_builds を許可する。
 "npm:agent-desktop"    = { version = "1.4.1", allow_builds = ["agent-desktop"] }
-nushell                = "0.117.0"
+nushell                = "0.118.0"
 "npm:agent-browser"    = "0.45.1"
 "npm:openclaw"         = "2026.12.10"
 herdr                  = "v0.9.5"
@@ -48,7 +48,7 @@ npm = "12.2.3"
 # ここに載せると 0.0.45 へダウングレードしかねないため、例外は exceptions.tsv に登録し、
 # tools/verify-host.ps1 が存在と Authenticode 署名を確認する。
 # グローバル CLI は mise の npm backend で固定する（下の "npm:t3"）。
-"npm:t3" = "0.1.16"
+"npm:t3" = "0.1.17"
 "go:golang.org/x/tools/gopls" = "v0.25.0"
 "github:init-co-jp/diff-tour" = "v0.7.0"
 # obscura: AI エージェント向けヘッドレスブラウザ（mac-host-setup と同じ github バックエンド）。
