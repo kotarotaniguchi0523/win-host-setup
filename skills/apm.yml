@@ -26,7 +26,7 @@ dependencies:
     - mizchi/explainer#752da7c687e767c3efd8ea79f63c5f4f3d76e7b5 # main
     # Official Waza skills (Skill evaluation CLI operation / interaction)
     - microsoft/waza/skills/waza#v0.42.9
-    - microsoft/waza/skills/waza-interactive#v0.42.9
+    - microsoft/waza/skills/waza-interactive#1240a175e7caeefc20451eef396fbafc8f8172b6 # v0.42.9
 
 devDependencies:
   apm: []
