@@ -902,10 +902,10 @@ backend = "npm:t3"
 specifiers = ["0.1.16"]
 
 [[tools."npm:textlint"]]
-version = "16.1.4"
-aube = { path = "locks/npm-textlint/16.1.4", digest = "sha256:7413c721b44e0bb52b5f40adcda7e8e309698caf32e4944aa691e3307d9f29c9" }
+version = "16.2.0"
+aube = { path = "locks/npm-textlint/16.2.0", digest = "sha256:a8c39de95e9e270980f5def9197b2bf0752f4eab5acd07b77e930959ce59127e" }
 backend = "npm:textlint"
-specifiers = ["16.1.4"]
+specifiers = ["16.2.0"]
 
 [[tools.nushell]]
 version = "0.117.0"
