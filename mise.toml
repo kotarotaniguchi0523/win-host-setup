@@ -11,7 +11,7 @@
 # binary) instead, so CI installs no Node.js runtime and no npm packages.
 [tools]
 "github:jdx/jactionlint"                = "v2.7.2"
-"go:github.com/gh-intel/sisakulint/cmd/sisakulint" = "v0.4.5"
+"go:github.com/gh-intel/sisakulint/cmd/sisakulint" = "v0.5.0"
 hk                                  = { version = "2.16.0", lazy = true }  # local git hooks only (not installed in CI)
 betterleaks                         = "v1.10.1"
 pinact                              = "5.0.2"
