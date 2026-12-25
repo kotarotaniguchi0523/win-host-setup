@@ -82,7 +82,7 @@ if ($Lock) {
 }
 
 # --- deploy (compare the lock's deployed_files with the actual state and re-run if anything is missing) ---
-# The declared targets are codex (~/.agents/skills) and opencode (~/.config/opencode/skills); both are verified.
+# codex and opencode both read ~/.agents/skills. APM < 0.42 also wrote ~/.config/opencode/skills, so locks may list either.
 function Test-SkillsDeployed {
     $lockPath = Join-Path $dst 'apm.lock.yaml'
     if (-not (Test-Path $lockPath)) { return $true }
