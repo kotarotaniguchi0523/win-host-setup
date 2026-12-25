@@ -97,9 +97,9 @@ url_api = "https://api.github.com/repos/jdx/jactionlint/releases/assets/87650607
 provenance = "github-attestations"
 
 [[tools."go:github.com/gh-intel/sisakulint/cmd/sisakulint"]]
-version = "0.4.5"
+version = "0.5.0"
 backend = "go:github.com/gh-intel/sisakulint/cmd/sisakulint"
-specifiers = ["v0.4.5"]
+specifiers = ["v0.5.0"]
 
 [[tools.hk]]
 version = "2.16.0"
