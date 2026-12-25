@@ -1,10 +1,10 @@
 # winget vs mise 監査（mise 管理 全 28 ツール）
 
-> **現在の状態（2026-11-28 更新）**: この文書は **2026-10-15 時点の判定記録**です。現在の宣言は次が正:
+> **現在の状態（2026-12-21 更新）**: この文書は **2026-10-15 時点の判定記録**です。現在の宣言は次が正:
 >
 > - **msstore**: PowerShell / WSL / Ubuntu（実体が MSIX の Store 版）
 > - **winget pin**: mise / Git / Docker Desktop / Docker sbx（Docker は Store 掲載もあるが Win32 配布のため pin）
-> - **mise**: 上記以外の CLI・ランタイム・npm ツール・APM（`github:microsoft/apm`）・obscura など
+> - **mise**: 上記以外の CLI・ランタイム・npm ツール・APM（`github:microsoft/apm`）・obscura・fastsh（§12）など
 > - **例外**: T3 Code desktop（`exceptions.tsv`）
 > - **管理対象外**: curl（OS 標準 `System32\curl.exe`）/ fd / OpenSSL / Rust（2026-11-28 に削除）
 > - npm の installer は **aube**（lock に依存グラフ + digest、provenance 検証）
@@ -261,3 +261,99 @@ mise prune --yes                            # pypi:apm-cli を撤去
 | 自動追随 | ✅ **`.github/workflows/winget-outdated.yml`**（毎週土曜 03:00 JST）が `tools/update-winget-dsc.ps1 -Apply` で DSC の `version:` を winget の最新へ書き換え、PR 作成 → auto-merge。**実測**: APM 行も走査対象として認識（`Microsoft.APM 0.35.0 → 0.35.0 update False`） |
 
 **回答（要約）**: **APM は mise 管理ではない。winget `Microsoft.APM` の管轄**で、`host.dsc.yaml` に 0.35.0 として宣言済み。更新は Renovate ではなく **`winget-outdated` ワークフロー（週次）** が winget の最新版に追随する。DSC 未宣言のままだと、この自動追随からも漏れていた（今回の修正で解消）。
+
+---
+
+## 11. 追加分の判定（2026-12-21 追記）: JDK / Scala CLI / sbt
+
+題材: 『なっとく！関数型プログラミング』（Grokking Functional Programming）。公式サンプル `miciek/grokkingfp-examples` は **Scala 3.10.1 / sbt 2.1.3 / JDK 25** 前提（README と `build.sbt` / `project/build.properties` を実測）。
+
+### 11.1 JDK 25
+
+| 経路 | 実測 |
+|---|---|
+| ① msstore | **なし** |
+| ② mise | `core:java` — `mise tool java` の `Security:` は **`[none]`** |
+| ③ winget | ✅ **`Microsoft.OpenJDK.25` 25.0.5.103**（Publisher: Microsoft / WiX MSI `aka.ms/download-jdk/...` / `Installer SHA256` 固定） |
+
+**判定: ③ winget 採用（mise は `[none]`、winget は Microsoft 発行元 + SHA256）** ✅
+
+- 実施: `winget/host.dsc.yaml` に `microsoft-openjdk-25` = `25.0.5.103` を宣言 → `winget configure` で導入。`winget list` = 25.0.5.103、`java -version` = `openjdk 25.0.5.1 2026-11-17 LTS`（Microsoft-16142610）。Machine の `JAVA_HOME` / PATH は Microsoft JDK を指す。
+- 不採用: `EclipseAdoptium.Temurin.25.JDK` 25.0.5.102。導入自体は成功するが、**ARP 表示版 25.0.5.10002 とマニフェスト版 25.0.5.102 が食い違い、`winget configure test` が未達判定のまま**（2026-12-21 実測）→ `Microsoft.OpenJDK.25` へ切替。アンインストール後の残骸（`C:\Program Files\Eclipse Adoptium\...`）が残るため、管理者権限で手動削除が必要。
+
+### 11.2 Scala CLI（Scala 3.10.1 の実行）
+
+| 経路 | 実測 |
+|---|---|
+| ① msstore | **なし**（`winget search --source msstore scala` は 0 件。Store にあるのは学習アプリ等の別物） |
+| ② mise | `scala` (vfox:jdx/vfox-scala) / `scala-cli` (github:VirtusLab/scala-cli) / `coursier` — いずれも `Security:` は **`[none]`** |
+| ③ winget | ✅ **`VirtusLab.ScalaCLI` 1.20.0**（Publisher: `scala-cli@virtuslab.com` / VirtusLab 公式 GitHub Releases の WiX MSI / `Installer SHA256` 固定） |
+
+**判定: ③ winget 採用（mise は `[none]`、winget は公式発行元 + SHA256）** ✅
+
+- 実施: `winget/host.dsc.yaml` に `scala-cli` = `1.20.0` を宣言 → 導入。`scala-cli version` = 1.20.0、既定 Scala = 3.10.1。
+- 実測: `//> using scala 3.10.1` + `//> using jvm system` の hello で `Hello from Scala 3.10.1 on Java 25.0.5.1`。`//> using jvm system` が無いと Scala CLI 既定の JVM 17 を自動取得して動くため、JDK 25 を明示するにはこのディレクティブを書く。
+- Scala 3.10.1 本体とライブラリはプロジェクト実行時に Maven Central から取得し、グローバルには置かない。
+
+### 11.3 sbt（ビルドツール）
+
+| 経路 | 実測 |
+|---|---|
+| ① msstore | **なし** |
+| ② mise | ✅ **`github:sbt/sbt` 2.1.3 — `Security: checksum (sha256)`**（`mise ls-remote sbt` は 2.1.3 まで） |
+| ③ winget | `sbt.sbt` 2.1.3（Publisher: Lightbend, Inc. / WiX MSI / SHA256 固定）— 固定ハッシュは同等だが mise は lock + 版固定で優位 |
+
+**判定: ② mise 採用（`mise が checksum を持つ場合は mise 上位 / 同等なら mise 継続`）** ✅
+
+- 実施: `mise/mise.toml` に `sbt = "2.1.3"` → `mise lock --global` → `mise install sbt`。`winget/host.dsc.yaml` には置かない（重複・競合回避）。
+- 参考: winget `sbt.sbt` も一時導入して `sbt --version` = 2.1.3 を確認したが、checksum + lock の mise を正とするため winget 版はアンインストール済み。
+- 実測: サンプルリポジトリ `%USERPROFILE%\projects\grokkingfp-examples` で `sbt -batch Test/compile` が成功（Scala 3.10.1 でコンパイル、依存ライブラリを初回取得）。`sbt console` で書籍の写経ができる。
+- プロジェクト依存（`build.sbt`、グローバル導入しない）: cats-effect 3.7.1 / fs2-core 3.16.0 / scalatest 3.2.20 / scalatestplus scalacheck-1-19 3.2.20.0 / akka-actor_2.13 2.6.20 / apache-jena-libs 6.4.0 / jena-fuseki-main 6.4.0 / slf4j-nop 2.0.20。
+
+### 11.4 更新・CI の経路
+
+- winget 2 件（`Microsoft.OpenJDK.25` / `VirtusLab.ScalaCLI`）は **`winget-outdated.yml`（週次）→ `tools/update-winget-dsc.ps1 -Apply`** が自動追随（Renovate に winget manager は無い）。`healthcheck.yml` も同スクリプトの dry-run を実行。
+- `tools/update-winget-dsc.ps1`（public 最新版）は表示言語に依存しない構造解析になっており、日本語環境のローカル dry-run で `Microsoft.OpenJDK.25` / `VirtusLab.ScalaCLI` が最新（update False）として認識されることを確認（2026-12-21）。
+- `validate.yml` の config ジョブ（`lint-config.py` / `lint-pins.py`）が `host.dsc.yaml` の厳密 pin・YAML 構文を検証。追加後ローカルで両スクリプトが通過（winget 7 件が厳密 pin / msstore 3 件除外、mise 全ツールが厳密 pin）。
+- mise の sbt は Renovate（mise manager）→ `relock.yml` が lock を更新する既存経路に乗る。
+
+---
+
+## 12. 追加分の判定（2026-12-21 追記）: fastsh
+
+### 12.1 `fastsh`（QwinkleTee/fastsh / Windows 専用の AI エージェント向けシェル・MCP サーバー）
+
+| 経路 | 調査結果（2026-12-21） |
+|---|---|
+| ① msstore | **なし**（上流 README に記載なし） |
+| ② mise | ✅ **`github:QwinkleTee/fastsh`**（GitHub Releases の `fastsh-windows-x86_64.exe`）。検証は **checksum (sha256) のみ**：lock に asset の sha256 を固定し、上流の `SHA256SUMS.txt` と同じ値で照合する。**Authenticode 署名・GitHub attestations・cosign は無い**（上流 README が「GitHub Actions でビルド、Authenticode 未署名」と明記） |
+| ③ winget | **確認できず**（上流 README は winget / Scoop / mise に触れていない。fastsh 自身は winget / Scoop の配置を見分けるコードを持つが、パッケージの存在は未確認） |
+| 公式手順 | GitHub Releases から exe を落として `Get-FileHash` で `SHA256SUMS.txt` と照合 → `install`。**mise の `github:` は同じ照合を lock で固定するだけなので、強さは公式手順と同じ**（弱いが、他に強い経路が無い） |
+
+**判定: ② mise 採用（checksum のみ・署名なしを承知のうえで記録的に採用）** ✅
+**宣言**: `"github:QwinkleTee/fastsh" = { version = "v1.6.0", os = ["windows"], platforms = { windows-x64 = { asset_pattern = "fastsh-windows-x86_64.exe" } } }`
+
+- **`os = ["windows"]`**: 上流は Windows の exe（x86_64 / arm64）しか配らない。Linux の CI（`mise-verify.ps1`）では導入をスキップし、`mise lock` も windows 向けだけを解決する。
+- **lock**: relock ワークフロー（`tools/ci/mise-verify.ps1 -Lock`）が生成する。ローカルで作るときも `mise lock --global`（既存 lock を消さない）。
+- **版**: v1.6.0（タグ 2026-12-19）。`minimum_release_age = "2d"` を満たす。以降は Renovate の `mise` manager が上げる。
+
+**守ること（ピンを効かせるため）**
+
+| 項目 | 方針 |
+|---|---|
+| **`fastsh update`** | **使わない**。自動では走らないが、叩くと exe をその場で差し替え、mise の版ディレクトリ名はそのまま中身だけ変わる（`mise-pins` では見えない）。止める設定は上流に無いので、`verify-host` の **`fastsh-binary`** が「実体の sha256 = `mise.lock` の windows-x64 checksum」を検査する。ずれたら `mise install --force github:QwinkleTee/fastsh` で戻す |
+| **`fastsh install`（エージェント連携）** | 既定では exe を **`%LOCALAPPDATA%\fastsh\fastsh.exe` へ複製**し、各 MCP クライアント設定はその複製を指す（＝mise 外の野良。`fastsh update` の対象にもなる）。**`--binary` で mise の shim を指す**ので複製は作られない（スタートメニューのショートカットも作られない）。`fastsh-binary` は複製の存在も検査する |
+| 適用の位置づけ | MCP クライアント設定（最大 23 個）・ルール・`PreToolUse` フックを書き換える**ホスト側の一回きりの操作**。`tools/apply.ps1` には入れない（宣言外のファイルを書き換えるため）。戻すときは `fastsh uninstall` |
+
+**ホストでの手順（一回だけ）**
+
+```powershell
+mise install                                   # tools/apply.ps1 経由でも可（lock の sha256 で照合）
+$fastsh = "$env:LOCALAPPDATA\mise\shims\fastsh.exe"
+& $fastsh install --binary $fastsh --with-rules --dry-run   # 書き換え先を確認
+& $fastsh install --binary $fastsh --with-rules             # フックが要らなければ --no-hooks
+& $fastsh doctor
+pwsh -File tools/verify-host.ps1                # fastsh-binary が ok になること
+```
+
+shim を指すので、Renovate → relock → `mise install` で版が上がっても `install` をやり直す必要はない。

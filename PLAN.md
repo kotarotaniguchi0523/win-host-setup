@@ -19,6 +19,7 @@
 - **追加**: `pypi:git+…/skillspector@v2.12.0`（Python 3.13.16 固定で導入成功）
 - 全 27 ツールの「mise vs winget」判定は **`winget-vs-mise.md`**
 
+- [ ] **fastsh をホストへ適用**（2026-12-21 宣言）: `mise install` → `fastsh install --binary "$env:LOCALAPPDATA\mise\shims\fastsh.exe" --with-rules`（先に `--dry-run`）→ `fastsh doctor` → `verify-host` の `fastsh-binary` が ok。手順は `winget-vs-mise.md §12`
 - [ ] Go 固有: `gopls` の再導入（`go install golang.org/x/tools/gopls@latest`）
 
 ### 3.1 Git フック: `lefthook` → **`hk`**
@@ -306,6 +307,17 @@
 - [x] **宣言漏れを修正**: `winget/host.dsc.yaml` に **`Microsoft.APM` 0.35.0**（publisher: Microsoft Corporation）を追加。従来は `PLAN.md` / `winget-vs-mise.md` / `mise.toml` のコメントにしか無く、**DSC 未宣言**だった
 - **Renovate の対象外**: Renovate には winget の manager / datasource が無い（`docs.renovatebot.com/modules/manager/winget/` は 404、manager・datasource 一覧にも `winget` 無し）
 - **代わりに週次で自動追随**: `.github/workflows/winget-outdated.yml`（土曜 03:00 JST）が `tools/update-winget-dsc.ps1 -Apply` で DSC の `version:` を winget の最新へ更新し、PR を自動作成 → auto-merge。実測: `Microsoft.APM 0.35.0 → 0.35.0 update False`（走査対象として認識）。**DSC 未宣言だったため、この自動追随からも漏れていた**
+
+---
+
+## 17. fastsh の宣言（2026-12-21）
+
+**内容**: Windows 専用の AI エージェント向けシェル `fastsh`（QwinkleTee/fastsh）を、ホスト方針で mise に宣言した記録。
+
+- [x] 経路の判定: ① msstore なし / ② mise `github:` は **checksum (sha256) のみ**（上流は Authenticode 未署名・attestations なし）/ ③ winget は確認できず → **mise 採用**（公式手順の「`SHA256SUMS.txt` と照合」と同じ強さ）→ `winget-vs-mise.md §12`
+- [x] `mise/mise.toml` に `"github:QwinkleTee/fastsh" = { version = "v1.6.0", os = ["windows"], platforms = { windows-x64 = { asset_pattern = "fastsh-windows-x86_64.exe" } } }`。lock は relock ワークフローが生成
+- [x] **`fastsh update` を使わない**（exe をその場で差し替え lock とずれる。止める設定は無い）→ `tools/verify-host.ps1` に **`fastsh-binary`**（実体の sha256 = `mise.lock`、`%LOCALAPPDATA%\fastsh` の複製なし）を追加
+- [ ] ホストへの適用（上の「未完了」§3）
 
 ---
 
