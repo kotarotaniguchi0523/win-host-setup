@@ -14,10 +14,10 @@ targets:
 dependencies:
   apm:
     # Browser automation / web fetching
-    - vercel-labs/agent-browser#f0a98351ec920bd826b22c98dacf8414f04b9832 # v0.45.0
+    - vercel-labs/agent-browser#d0f06133e8e30f699c6ac7d435e4dd04c899beea # v0.45.1
     - yusukebe/ax#0ddd8a748ae2401ae344f536f6e8dded890fcdbf # v0.1.25
     # Japanese proofreading (rewrite AI-generated Japanese into natural Japanese)
-    - nanaism/yomiyasu#f0b626fd7f7a4d466e0f6c6abb31dcd282c1164b # v3.5.1
+    - nanaism/yomiyasu#d0cb703cbca12320bbd800bd7a3ec3fd35a03288 # v3.6.0
     # Official Nushell skills (nushell org / nu_scripts)
     # No tags upstream, so this stays on a branch: APM updates it (`apm update`, or the
     # scheduled relock that re-resolves `main`). Renovate does not touch branch refs.
@@ -25,8 +25,8 @@ dependencies:
     # Explanation / diagram skills (by mizchi). No tags upstream: same APM-managed branch ref.
     - mizchi/explainer#752da7c687e767c3efd8ea79f63c5f4f3d76e7b5 # main
     # Official Waza skills (Skill evaluation CLI operation / interaction)
-    - microsoft/waza/skills/waza#a9df9c4826084270c78eda0a7ba97b22ed38fb16 # v0.42.6
-    - microsoft/waza/skills/waza-interactive#a9df9c4826084270c78eda0a7ba97b22ed38fb16 # v0.42.6
+    - microsoft/waza/skills/waza#1240a175e7caeefc20451eef396fbafc8f8172b6 # v0.42.9
+    - microsoft/waza/skills/waza-interactive#1240a175e7caeefc20451eef396fbafc8f8172b6 # v0.42.9
 
 devDependencies:
   apm: []
