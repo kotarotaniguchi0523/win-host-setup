@@ -89,7 +89,7 @@ properties:
       id: antigravity-cli
       directives:
         description: Google Antigravity CLI (`agy`, portable, Google LLC 署名・自己更新あり)
-      settings: { id: Google.AntigravityCLI, source: winget, version: '1.6.3' }
+      settings: { id: Google.AntigravityCLI, source: winget, version: '1.6.4' }
 
     # --- GUI apps (mise 対象外 / winget ピン対象外) ---
     # T3 Code desktop (`T3Tools.T3Code`) は自己更新のため、ここにはピンしない。
