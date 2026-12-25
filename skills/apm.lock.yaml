@@ -8,7 +8,7 @@ dependencies:
   name: waza
   host: github.com
   resolved_commit: 1240a175e7caeefc20451eef396fbafc8f8172b6
-  resolved_ref: v0.42.9
+  resolved_ref: 1240a175e7caeefc20451eef396fbafc8f8172b6
   version: unknown
   virtual_path: skills/waza
   is_virtual: true
