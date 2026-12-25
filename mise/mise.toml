@@ -2,7 +2,7 @@
 betterleaks            = "v1.10.1"
 node                   = ["26.15.0", "24.24.0"]
 python                 = ["3.15.2", "3.14.8"]
-gh                     = "2.107.0"
+gh                     = "2.108.0"
 # ghtkn: GitHub App user access token provider. Used as the git credential helper
 # (`!ghtkn git-credential`) instead of stored PATs / OAuth tokens.
 "aqua:suzuki-shunsuke/ghtkn" = "0.4.3"
@@ -10,9 +10,9 @@ doppler                = "3.77.1"
 # APM: 下の `github:microsoft/apm`（GitHub Releases の zip + sha256）で管理。CI も同じ宣言から入れる（tools/ci/install-apm.ps1）。
 "aqua:k1LoW/mo"        = "1.8.2"
 "github:microsoft/waza" = "v0.42.5"
-rtk                    = "v1.2.1"
-pnpm                   = "12.29.0"
-uv                     = "0.13.15"
+rtk                    = "v1.4.0"
+pnpm                   = "12.30.0"
+uv                     = "0.13.17"
 go                     = "1.27.5"
 # sbt: github:sbt/sbt は checksum (sha256) 検証。winget より mise が上位（winget-vs-mise.md §11）。
 sbt                    = "2.1.3"
