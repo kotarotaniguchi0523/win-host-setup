@@ -2,17 +2,17 @@
 betterleaks            = "v1.10.1"
 node                   = ["26.15.0", "24.24.0"]
 python                 = ["3.15.2", "3.14.8"]
-gh                     = "2.107.0"
+gh                     = "2.108.0"
 # ghtkn: GitHub App user access token provider. Used as the git credential helper
 # (`!ghtkn git-credential`) instead of stored PATs / OAuth tokens.
 "aqua:suzuki-shunsuke/ghtkn" = "0.4.3"
 doppler                = "3.77.1"
 # APM: 下の `github:microsoft/apm`（GitHub Releases の zip + sha256）で管理。CI も同じ宣言から入れる（tools/ci/install-apm.ps1）。
 "aqua:k1LoW/mo"        = "1.8.2"
-"github:microsoft/waza" = "v0.42.5"
-rtk                    = "v1.2.1"
-pnpm                   = "12.29.0"
-uv                     = "0.13.15"
+"github:microsoft/waza" = "v0.42.6"
+rtk                    = "v1.4.0"
+pnpm                   = "12.30.0"
+uv                     = "0.13.17"
 go                     = "1.27.5"
 # sbt: github:sbt/sbt は checksum (sha256) 検証。winget より mise が上位（winget-vs-mise.md §11）。
 sbt                    = "2.1.3"
@@ -22,33 +22,33 @@ jq                     = "1.8.2"
 "github:yusukebe/ax"   = "v0.1.25"
 dotenvx                = "2.38.2"
 "npm:secretlint"       = "14.1.0"
-"npm:textlint"         = "16.1.4"
+"npm:textlint"         = "16.2.0"
 "npm:ctx7"             = "0.13.5"
 # agent-desktop: Vercel Labs のデスクトップ操作 CLI。npm は sha512 integrity + SLSA provenance、
 # 実バイナリ（win32-x64 ほか）は同梱で postinstall が link するため allow_builds を許可する。
 "npm:agent-desktop"    = { version = "1.4.1", allow_builds = ["agent-desktop"] }
-nushell                = "0.117.0"
+nushell                = "0.118.0"
 "npm:agent-browser"    = "0.45.1"
-"npm:openclaw"         = "2026.12.10"
+"npm:openclaw"         = "2026.12.12"
 herdr                  = "v0.9.5"
-pi                     = "v1.7.0"
+pi                     = "v1.10.0"
 # rust-analyzer: winget `Rustlang.rust-analyzer` で管理（aqua 版は Security [none] のため。winget-vs-mise.md §3）
 npm = "12.2.3"
 # SkillSpector: yara-python 4.5.4 は cp314/cp315 の wheel が無い → このツールのみ Python 3.13.16 で構築（インストール済・動作確認待ち）
-"pypi:git+https://github.com/nvidia/skillspector.git" = { version = "v2.13.9", uvx_args = "--python 3.13.16" }
+"pypi:git+https://github.com/nvidia/skillspector.git" = { version = "v2.14.0", uvx_args = "--python 3.13.16" }
 # postinstall で実バイナリ（約 200 MB）を取得するツール。mise は既定で dependency の
 # build script を実行しないので、このツールだけ allow_builds で許可する（他は既定のまま）。
 # allow_builds は installer 非依存で、pnpm なら --allow-build=<pkg>、npm 11.16+ なら
 # --allow-scripts=<pkg>、組み込み aube なら aube.allowBuilds に変換される。
-"npm:@opencode/cli" = { version = "2.5.1", allow_builds = ["@opencode/cli"] }
-"npm:@openai/codex" = "0.177.4"
+"npm:@opencode/cli" = { version = "2.6.3", allow_builds = ["@opencode/cli"] }
+"npm:@openai/codex" = "0.178.0"
 # T3 Code CLI（`t3` = ローカル server + Web UI）。npm は sha512 integrity + SLSA provenance、
 # 実バイナリは optionalDependencies（@t3code/t3-win32-x64）で postinstall 不要。
 # winget の desktop 版は 0.0.45 だが実体は 0.1.11（公式サイト / GitHub Releases で導入）。
 # ここに載せると 0.0.45 へダウングレードしかねないため、例外は exceptions.tsv に登録し、
 # tools/verify-host.ps1 が存在と Authenticode 署名を確認する。
 # グローバル CLI は mise の npm backend で固定する（下の "npm:t3"）。
-"npm:t3" = "0.1.16"
+"npm:t3" = "0.1.17"
 "go:golang.org/x/tools/gopls" = "v0.25.0"
 "github:init-co-jp/diff-tour" = "v0.7.0"
 # obscura: AI エージェント向けヘッドレスブラウザ（mac-host-setup と同じ github バックエンド）。
@@ -56,7 +56,7 @@ npm = "12.2.3"
 "github:h4ckf0r0day/obscura" = { version = "v0.2.9", platforms = { windows-x64 = { asset_pattern = "obscura-x86_64-windows.zip" } } }
 # APM: GitHub Releases の Windows zip（上流に .sha256 あり）を checksum 検証つきで導入する。
 # winget の EXE は Authenticode 未署名だったため、発行元が検証できるこの経路へ移行した。
-"github:microsoft/apm" = { version = "v0.40.2", platforms = { windows-x64 = { asset_pattern = "apm-windows-x86_64.zip" } } }
+"github:microsoft/apm" = { version = "v0.42.0", platforms = { windows-x64 = { asset_pattern = "apm-windows-x86_64.zip" } } }
 # fastsh: Windows 専用の AI エージェント向けシェル（MCP サーバー / QwinkleTee/fastsh）。上流の配布は GitHub Releases の
 # exe と SHA256SUMS.txt だけ（Authenticode 署名・attestations・cosign なし）。mise は lock の sha256 で照合する（公式手順と同じ強さ）。
 # Windows 版しか無いため os = ["windows"]（Linux の CI では導入しない）。

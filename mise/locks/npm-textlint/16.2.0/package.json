@@ -2,6 +2,6 @@
   "name": "mise-npm-install",
   "private": true,
   "dependencies": {
-    "openclaw": "2026.12.10"
+    "textlint": "16.2.0"
   }
 }

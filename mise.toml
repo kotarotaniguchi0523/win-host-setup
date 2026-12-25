@@ -12,13 +12,13 @@
 [tools]
 "github:jdx/jactionlint"                = "v2.7.2"
 "go:github.com/gh-intel/sisakulint/cmd/sisakulint" = "v0.5.0"
-hk                                  = { version = "2.16.0", lazy = true }  # local git hooks only (not installed in CI)
+hk                                  = { version = "2.17.0", lazy = true }  # local git hooks only (not installed in CI)
 betterleaks                         = "v1.10.1"
 pinact                              = "5.0.2"
 # jactionlint uses shellcheck for the shell scripts inside `run:` blocks
 shellcheck                          = "0.12.0"
 # uv + Python only for tools/pathctl (the PATH CLI is type-checked with ty in CI)
-uv                                  = "0.13.15"
+uv                                  = "0.13.17"
 python                              = "3.15.2"
 
 # --- Host update automation (see docs/automation.md) -------------------------
