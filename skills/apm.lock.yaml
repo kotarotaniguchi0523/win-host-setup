@@ -51,8 +51,8 @@ dependencies:
 - repo_url: mizchi/explainer
   name: explainer
   host: github.com
-  resolved_commit: 752da7c687e767c3efd8ea79f63c5f4f3d76e7b5
-  resolved_ref: 752da7c687e767c3efd8ea79f63c5f4f3d76e7b5
+  resolved_commit: 5ae3ddaca6552dd18361067aacc56e7edcf68867
+  resolved_ref: 5ae3ddaca6552dd18361067aacc56e7edcf68867
   version: 0.5.3
   package_type: marketplace_plugin
   deployed_files:
@@ -81,6 +81,7 @@ dependencies:
   - .agents/skills/explainer/references/persona.md
   - .agents/skills/explainer/references/writing.md
   - .agents/skills/explainer/scripts/build-html.mjs
+  - .agents/skills/explainer/scripts/excalidraw.mjs
   - .agents/skills/explainer/scripts/figure-arrows.mjs
   - .agents/skills/explainer/scripts/figure-check.mjs
   - .agents/skills/explainer/scripts/figure-variants.mjs
@@ -121,10 +122,11 @@ dependencies:
     .agents/skills/explainer-book/scripts/verify-book.mjs: sha256:31e3f98750f0266f840486f792a67aa18f6c7b82b617884705aa809708307374
     .agents/skills/explainer/LICENSE: sha256:c5f6ee341fb447b0b69264d5e304186f1d9cd2e9d1b9d33095d08879888defc1
     .agents/skills/explainer/SKILL.md: sha256:99e089961affbf6f52dcc9ddb78ef4af886c35cb4b1616d350888b72e93778ea
-    .agents/skills/explainer/references/figures.md: sha256:84fd0e8cb8c82d98520241f6dec71147f8f0d0c160df335c0c5cb88e8e885912
+    .agents/skills/explainer/references/figures.md: sha256:581adeeb08640c6f10897a394f0a5a428b5f17b6497ce56360a9153753e54f49
     .agents/skills/explainer/references/persona.md: sha256:701c296db39bf22c0afff3a97a256cf98f8ed5427d9408d241f0222f344d518e
     .agents/skills/explainer/references/writing.md: sha256:9c38b31474296f0b045c5ee24ab35d81362e8b95ad62a1ccc488bbd7f3a040a6
     .agents/skills/explainer/scripts/build-html.mjs: sha256:c05ee674936b2af1094ae22eea34b1d05a107122c7e94f691ba8693098265b16
+    .agents/skills/explainer/scripts/excalidraw.mjs: sha256:bad717804be4520c11a2e43efcf8c5671d6273db623b12b20473f3d0379ddd12
     .agents/skills/explainer/scripts/figure-arrows.mjs: sha256:7099992138a441cead13642eb2ed256219b68933dfdb0edbcab20158bc3909eb
     .agents/skills/explainer/scripts/figure-check.mjs: sha256:83e55a25bbac2c16f69667b169825c09cc983e2cf596035d272a122e747a4a35
     .agents/skills/explainer/scripts/figure-variants.mjs: sha256:330c1c9e2dd50aa1a533054270ddcbc4c53977919c48a0c78009549343c85d30
@@ -146,7 +148,7 @@ dependencies:
     .agents/skills/first-reader/scripts/room_template.html: sha256:8631c113a79ff74c25df88267342a690badc634a3fe6d9e578d48d8d7da0f32e
     .agents/skills/first-reader/scripts/signals.py: sha256:4e9096ac2e5dac1ff8707689e9b816f6cc52de9872b5ed42d2342cb012f981aa
     .agents/skills/first-reader/scripts/skim.py: sha256:47ceffc0b6c2a737e206a97b34fba2dff493e328bb8f68c371fd810201335ecb
-  content_hash: sha256:79ee6a07de67faee7823912e8354c98c1076504a26cb0b81e35141f3025d3c51
+  content_hash: sha256:3f571d697749b18275bdaa1102ba54b236eaccd113b1cf32145b6b642162f1ea
   declared_license: MIT
   carried_licenses:
   - path: .apm/skills/d2-diagram/LICENSE
@@ -638,7 +640,7 @@ deployments:
   owners:
   - mizchi/explainer
   active_owner: mizchi/explainer
-  content_hash: sha256:84fd0e8cb8c82d98520241f6dec71147f8f0d0c160df335c0c5cb88e8e885912
+  content_hash: sha256:581adeeb08640c6f10897a394f0a5a428b5f17b6497ce56360a9153753e54f49
 - kind: project-relative
   target: codex
   value: .agents/skills/explainer/references/persona.md
@@ -666,6 +668,15 @@ deployments:
   - mizchi/explainer
   active_owner: mizchi/explainer
   content_hash: sha256:c05ee674936b2af1094ae22eea34b1d05a107122c7e94f691ba8693098265b16
+- kind: project-relative
+  target: codex
+  value: .agents/skills/explainer/scripts/excalidraw.mjs
+  runtime: null
+  scope: user
+  owners:
+  - mizchi/explainer
+  active_owner: mizchi/explainer
+  content_hash: sha256:bad717804be4520c11a2e43efcf8c5671d6273db623b12b20473f3d0379ddd12
 - kind: project-relative
   target: codex
   value: .agents/skills/explainer/scripts/figure-arrows.mjs
