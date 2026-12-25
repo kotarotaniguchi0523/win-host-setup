@@ -378,6 +378,20 @@ url = "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_windows_
 url_api = "https://api.github.com/repos/cli/cli/releases/assets/892606619"
 provenance = "github-attestations"
 
+[[tools."github:QwinkleTee/fastsh"]]
+version = "1.6.0"
+backend = "github:QwinkleTee/fastsh"
+specifiers = ["v1.6.0"]
+
+[tools."github:QwinkleTee/fastsh".options]
+asset_pattern = "fastsh-windows-x86_64.exe"
+
+[tools."github:QwinkleTee/fastsh"."platforms.windows-x64"]
+checksum = "sha256:a92f2a183a86d854e6815aa475f57acfbc58223f5edf2ce3268e3db0db8f04ba"
+checksum_source = "mise-versions"
+url = "https://github.com/QwinkleTee/fastsh/releases/download/v1.6.0/fastsh-windows-x86_64.exe"
+url_api = "https://api.github.com/repos/QwinkleTee/fastsh/releases/assets/903683024"
+
 [[tools."github:h4ckf0r0day/obscura"]]
 version = "0.2.9"
 backend = "github:h4ckf0r0day/obscura"
@@ -864,10 +878,10 @@ specifiers = ["1.4.1"]
 allow_builds = '["agent-desktop"]'
 
 [[tools."npm:ctx7"]]
-version = "0.13.3"
-aube = { path = "locks/npm-ctx7/0.13.3", digest = "sha256:ac8a7f8f2e8f486b0b66d0c529630ee4df6349282d3b4518743b44fa4ee4f784" }
+version = "0.13.5"
+aube = { path = "locks/npm-ctx7/0.13.5", digest = "sha256:bc59adbd7284527b279a57983a931b2aa318f7fbdbb11c4c9c368d9241321718" }
 backend = "npm:ctx7"
-specifiers = ["0.13.3"]
+specifiers = ["0.13.5"]
 
 [[tools."npm:openclaw"]]
 version = "2026.12.10"
@@ -882,10 +896,10 @@ backend = "npm:secretlint"
 specifiers = ["14.1.0"]
 
 [[tools."npm:t3"]]
-version = "0.1.16"
-aube = { path = "locks/npm-t3/0.1.16", digest = "sha256:0ed1101dacea9893c5f0beebb2c7a62460836875a0b63b29c4c11de47a816272" }
+version = "0.1.17"
+aube = { path = "locks/npm-t3/0.1.17", digest = "sha256:91e97883f85a13b127f98cc90955acf6672ae8c77c7d5263a3516c1578810c1a" }
 backend = "npm:t3"
-specifiers = ["0.1.16"]
+specifiers = ["0.1.17"]
 
 [[tools."npm:textlint"]]
 version = "16.1.4"
@@ -894,51 +908,51 @@ backend = "npm:textlint"
 specifiers = ["16.1.4"]
 
 [[tools.nushell]]
-version = "0.117.0"
+version = "0.118.0"
 backend = "aqua:nushell/nushell"
-specifiers = ["0.117.0"]
+specifiers = ["0.118.0"]
 
 [tools.nushell."platforms.linux-arm64"]
-checksum = "sha256:e1a4ff6baa2d7976bb51eccfd44295a871cdd0bc69890a5e9b3b83a0abd9acb1"
+checksum = "sha256:0e79af5dd5d67b76015e6f28e87d2e7ae214ecfe084fdae77cf63352945d4956"
 checksum_source = "mise-versions"
-url = "https://github.com/nushell/nushell/releases/download/0.117.0/nu-0.117.0-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/nushell/nushell/releases/assets/729060198"
+url = "https://github.com/nushell/nushell/releases/download/0.118.0/nu-0.118.0-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/nushell/nushell/releases/assets/907819840"
 
 [tools.nushell."platforms.linux-arm64-musl"]
-checksum = "sha256:e1a4ff6baa2d7976bb51eccfd44295a871cdd0bc69890a5e9b3b83a0abd9acb1"
+checksum = "sha256:0e79af5dd5d67b76015e6f28e87d2e7ae214ecfe084fdae77cf63352945d4956"
 checksum_source = "mise-versions"
-url = "https://github.com/nushell/nushell/releases/download/0.117.0/nu-0.117.0-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/nushell/nushell/releases/assets/729060198"
+url = "https://github.com/nushell/nushell/releases/download/0.118.0/nu-0.118.0-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/nushell/nushell/releases/assets/907819840"
 
 [tools.nushell."platforms.linux-x64"]
-checksum = "sha256:33b907da92b0e80bd10fea9fa0e8a1624cabfebd89ee2568e365da3c492ffc68"
+checksum = "sha256:914a5c3ba77a5c9395400247fd132de523b94026c16ff26921434a7ecd67c010"
 checksum_source = "mise-versions"
-url = "https://github.com/nushell/nushell/releases/download/0.117.0/nu-0.117.0-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/nushell/nushell/releases/assets/729055920"
+url = "https://github.com/nushell/nushell/releases/download/0.118.0/nu-0.118.0-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/nushell/nushell/releases/assets/907812292"
 
 [tools.nushell."platforms.linux-x64-musl"]
-checksum = "sha256:2b808786d44af41170a29f8b9a15b5113bb6ea5dda9221098eca932f8a149924"
+checksum = "sha256:e092c5e6ce99401850b12cc7e8e7ff642c5f976db13130e2a2add7e4f2b87b56"
 checksum_source = "mise-versions"
-url = "https://github.com/nushell/nushell/releases/download/0.117.0/nu-0.117.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/nushell/nushell/releases/assets/729056401"
+url = "https://github.com/nushell/nushell/releases/download/0.118.0/nu-0.118.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/nushell/nushell/releases/assets/907840055"
 
 [tools.nushell."platforms.macos-arm64"]
-checksum = "sha256:1d0e642ef3bff22113a82749a0fa24a0126f4fea0db46a5909e56e94a4b57527"
+checksum = "sha256:c5068c9eb4f4d78504ac8acf5899655964db42ee6aa443256970bf02e89a046c"
 checksum_source = "mise-versions"
-url = "https://github.com/nushell/nushell/releases/download/0.117.0/nu-0.117.0-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/nushell/nushell/releases/assets/729066896"
+url = "https://github.com/nushell/nushell/releases/download/0.118.0/nu-0.118.0-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/nushell/nushell/releases/assets/907856310"
 
 [tools.nushell."platforms.macos-x64"]
-checksum = "sha256:f44a99227d1fd19d7da9b4a60adbe32bf45700dc25f1a3cb08e4979dee0c1b2f"
+checksum = "sha256:452089261daf2f75bdba437c99c90d335ef93030ba3805decc0ebf7109964a05"
 checksum_source = "mise-versions"
-url = "https://github.com/nushell/nushell/releases/download/0.117.0/nu-0.117.0-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/nushell/nushell/releases/assets/729050536"
+url = "https://github.com/nushell/nushell/releases/download/0.118.0/nu-0.118.0-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/nushell/nushell/releases/assets/907858239"
 
 [tools.nushell."platforms.windows-x64"]
-checksum = "sha256:8a135f25d3f22f1542107eb117e94628af35ce65402cbc098bfb26914227d3b2"
+checksum = "sha256:6ba22579b3c2c9a4a7754b195f83469b2dc2106642f5cc9d880d26300a8978b0"
 checksum_source = "mise-versions"
-url = "https://github.com/nushell/nushell/releases/download/0.117.0/nu-0.117.0-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/nushell/nushell/releases/assets/729111223"
+url = "https://github.com/nushell/nushell/releases/download/0.118.0/nu-0.118.0-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/nushell/nushell/releases/assets/907852523"
 
 [[tools.pi]]
 version = "v1.7.0"
@@ -1168,6 +1182,53 @@ checksum = "sha256:cf37502dbbc57591600469164729770d8669ce59beaa15862e6a92f4c3644
 checksum_source = "mise-versions"
 url = "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-pc-windows-msvc.zip"
 url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/889513684"
+
+[[tools.sbt]]
+version = "2.1.3"
+backend = "github:sbt/sbt"
+specifiers = ["2.1.3"]
+
+[tools.sbt."platforms.linux-arm64"]
+checksum = "sha256:92ecf411faa20f338d2a51008abf02af699f1f3d179ff834493f256c9b079e55"
+checksum_source = "mise-versions"
+url = "https://github.com/sbt/sbt/releases/download/v2.1.3/sbt-2.1.3.tgz"
+url_api = "https://api.github.com/repos/sbt/sbt/releases/assets/878462345"
+
+[tools.sbt."platforms.linux-arm64-musl"]
+checksum = "sha256:92ecf411faa20f338d2a51008abf02af699f1f3d179ff834493f256c9b079e55"
+checksum_source = "mise-versions"
+url = "https://github.com/sbt/sbt/releases/download/v2.1.3/sbt-2.1.3.tgz"
+url_api = "https://api.github.com/repos/sbt/sbt/releases/assets/878462345"
+
+[tools.sbt."platforms.linux-x64"]
+checksum = "sha256:92ecf411faa20f338d2a51008abf02af699f1f3d179ff834493f256c9b079e55"
+checksum_source = "mise-versions"
+url = "https://github.com/sbt/sbt/releases/download/v2.1.3/sbt-2.1.3.tgz"
+url_api = "https://api.github.com/repos/sbt/sbt/releases/assets/878462345"
+
+[tools.sbt."platforms.linux-x64-musl"]
+checksum = "sha256:92ecf411faa20f338d2a51008abf02af699f1f3d179ff834493f256c9b079e55"
+checksum_source = "mise-versions"
+url = "https://github.com/sbt/sbt/releases/download/v2.1.3/sbt-2.1.3.tgz"
+url_api = "https://api.github.com/repos/sbt/sbt/releases/assets/878462345"
+
+[tools.sbt."platforms.macos-arm64"]
+checksum = "sha256:92ecf411faa20f338d2a51008abf02af699f1f3d179ff834493f256c9b079e55"
+checksum_source = "mise-versions"
+url = "https://github.com/sbt/sbt/releases/download/v2.1.3/sbt-2.1.3.tgz"
+url_api = "https://api.github.com/repos/sbt/sbt/releases/assets/878462345"
+
+[tools.sbt."platforms.macos-x64"]
+checksum = "sha256:92ecf411faa20f338d2a51008abf02af699f1f3d179ff834493f256c9b079e55"
+checksum_source = "mise-versions"
+url = "https://github.com/sbt/sbt/releases/download/v2.1.3/sbt-2.1.3.tgz"
+url_api = "https://api.github.com/repos/sbt/sbt/releases/assets/878462345"
+
+[tools.sbt."platforms.windows-x64"]
+checksum = "sha256:6d58307d5724b26f802a834cbb3728709014d19aa7c6d5b2563316000e6548bf"
+checksum_source = "mise-versions"
+url = "https://github.com/sbt/sbt/releases/download/v2.1.3/sbt-2.1.3.zip"
+url_api = "https://api.github.com/repos/sbt/sbt/releases/assets/878462612"
 
 [[tools.uv]]
 version = "0.13.17"

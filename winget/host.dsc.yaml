@@ -12,7 +12,7 @@ properties:
         # HTTP/2 で読み切れるようになり、`mise lock` が npm ツールの依存グラフ + digest を固定できる。
         # 2026.10.12 では "too_many_data_frames" で relock が失敗する。
         description: mise-en-place (jdx 公式)
-      settings: { id: jdx.mise, source: winget, version: '2026.12.10' }
+      settings: { id: jdx.mise, source: winget, version: '2026.12.15' }
 
     # --- Dev CLI (cannot be validated by mise / Windows-only) ---
     - resource: Microsoft.WinGet.DSC/WinGetPackage
@@ -20,6 +20,27 @@ properties:
       directives:
         description: Git (The Git Development Community)
       settings: { id: Git.Git, source: winget, version: '2.56.1.2' }
+
+    # --- JVM / Scala (winget: mise の Scala 系は Security [none] のため) ---
+    # 言語本体の Scala 3.10.1 は Scala CLI が初回実行時に取得する（版は各プロジェクトの using で固定）。
+    # JDK は Microsoft Build of OpenJDK 25（Microsoft 公式 aka.ms、WiX MSI、SHA256 固定）。
+    # ※ EclipseAdoptium.Temurin.25.JDK は winget の ARP 表示版（25.0.5.10002）とマニフェスト版（25.0.5.102）が
+    #   食い違い、winget configure test が未達判定になるため不採用（2026-12-21 実測）。
+    # Scala CLI は VirtusLab 公式 GitHub Releases の WiX MSI（発行元 scala-cli@virtuslab.com、SHA256 固定）。
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: microsoft-openjdk-25
+      directives:
+        description: Microsoft Build of OpenJDK 25 (Microsoft)
+      settings: { id: Microsoft.OpenJDK.25, source: winget, version: '25.0.5.103' }
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: scala-cli
+      directives:
+        description: Scala CLI (VirtusLab 公式、Scala 3 の標準ランナー)
+      settings: { id: VirtusLab.ScalaCLI, source: winget, version: '1.20.0' }
+
+    # 注: sbt は winget ではなく mise の github:sbt/sbt（Security: checksum (sha256)）で管理する。
+    # 「なっとく！関数型プログラミング」公式サンプル（grokkingfp-examples）が Scala 3.10.1 / sbt 2.1.3 / JDK 25 前提。
 
     # --- Foundation (must be kept) ---
     - resource: Microsoft.WinGet.DSC/WinGetPackage
@@ -68,7 +89,7 @@ properties:
       id: antigravity-cli
       directives:
         description: Google Antigravity CLI (`agy`, portable, Google LLC 署名・自己更新あり)
-      settings: { id: Google.AntigravityCLI, source: winget, version: '1.6.0' }
+      settings: { id: Google.AntigravityCLI, source: winget, version: '1.6.4' }
 
     # --- GUI apps (mise 対象外 / winget ピン対象外) ---
     # T3 Code desktop (`T3Tools.T3Code`) は自己更新のため、ここにはピンしない。

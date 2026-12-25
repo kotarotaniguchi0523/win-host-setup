@@ -78,6 +78,9 @@ foreach ($name in $selfUpdateGuards.Keys) {
 }
 
 Write-Host "`n--- mise install ---"
+# fastsh update は mise 管理外の自己更新。install 前にロックを外し、完了後に掛け直す。
+$fastshGuard = Join-Path $PSScriptRoot 'fastsh-guard.ps1'
+if (Test-Path $fastshGuard) { & $fastshGuard -Unlock }
 & mise install node    # install node first because npm depends on it
 & mise install
 if ($LASTEXITCODE -ne 0) {
@@ -93,6 +96,7 @@ if (Test-Path $selfShim) {
     Remove-Item $selfShim -Force
     Write-Host '[ok] 自己再帰を避けるため shims\mise.exe を削除'
 }
+if (Test-Path $fastshGuard) { & $fastshGuard -Lock }
 
 Write-Host "`n次の手順:"
 Write-Host "  winget configure winget/host.dsc.yaml"
