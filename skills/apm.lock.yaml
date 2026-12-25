@@ -284,7 +284,7 @@ dependencies:
   name: yomiyasu
   host: github.com
   resolved_commit: d0cb703cbca12320bbd800bd7a3ec3fd35a03288
-  resolved_ref: v3.6.0
+  resolved_ref: d0cb703cbca12320bbd800bd7a3ec3fd35a03288
   version: 3.6.0
   package_type: marketplace_plugin
   deployed_files:
@@ -513,7 +513,7 @@ dependencies:
   name: 7806f76343b67d4b
   host: github.com
   resolved_commit: d0f06133e8e30f699c6ac7d435e4dd04c899beea
-  resolved_ref: v0.45.1
+  resolved_ref: d0f06133e8e30f699c6ac7d435e4dd04c899beea
   version: d0f0613
   package_type: marketplace_plugin
   deployed_files:
