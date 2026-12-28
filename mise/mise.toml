@@ -48,7 +48,7 @@ npm = "12.2.3"
 # ここに載せると 0.0.45 へダウングレードしかねないため、例外は exceptions.tsv に登録し、
 # tools/verify-host.ps1 が存在と Authenticode 署名を確認する。
 # グローバル CLI は mise の npm backend で固定する（下の "npm:t3"）。
-"npm:t3" = "0.1.17"
+"npm:t3" = "0.1.18"
 "go:golang.org/x/tools/gopls" = "v0.25.0"
 "github:init-co-jp/diff-tour" = "v0.7.0"
 # obscura: AI エージェント向けヘッドレスブラウザ（mac-host-setup と同じ github バックエンド）。
