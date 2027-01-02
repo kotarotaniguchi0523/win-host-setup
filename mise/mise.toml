@@ -29,7 +29,7 @@ dotenvx                = "2.38.2"
 "npm:agent-desktop"    = { version = "1.4.1", allow_builds = ["agent-desktop"] }
 nushell                = "0.118.0"
 "npm:agent-browser"    = "0.45.1"
-"npm:openclaw"         = "2026.12.12"
+"npm:openclaw"         = "2026.12.25"
 herdr                  = "v0.9.5"
 pi                     = "v1.10.0"
 # rust-analyzer: winget `Rustlang.rust-analyzer` で管理（aqua 版は Security [none] のため。winget-vs-mise.md §3）
