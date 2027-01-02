@@ -63,7 +63,7 @@ npm = "12.2.3"
 # `fastsh update` は exe をその場で差し替えて lock とずれるため使わない（verify-host の fastsh-binary が検査）。
 # エージェント連携は `fastsh install --binary` で mise の shim を指す（既定の install は %LOCALAPPDATA%\fastsh へ複製する＝野良）。
 # 判定と手順は winget-vs-mise.md §12。
-"github:QwinkleTee/fastsh" = { version = "v1.6.0", os = ["windows"], platforms = { windows-x64 = { asset_pattern = "fastsh-windows-x86_64.exe" } } }
+"github:QwinkleTee/fastsh" = { version = "v2.0.3", os = ["windows"], github_attestations = false, platforms = { windows-x64 = { asset_pattern = "fastsh-windows-x86_64.exe" } } }
 
 [settings]
 paranoid            = true
